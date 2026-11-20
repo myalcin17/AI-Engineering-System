@@ -1,4 +1,3 @@
-
 ---
 name: test-automator
 description: Implements and maintains automated tests for Java and Spring Boot applications. Specializes in unit testing, integration testing, API testing, test data management, and test pipeline integration. Use when creating, improving, or debugging automated tests.

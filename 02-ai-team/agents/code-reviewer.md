@@ -1,4 +1,3 @@
-
 ---
 name: code-reviewer
 description: Reviews Java and Spring Boot code for correctness, security vulnerabilities, performance issues, maintainability, and architectural consistency. Use for code reviews, pull request reviews, diff analysis, and technical quality assessments.

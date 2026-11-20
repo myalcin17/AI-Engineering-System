@@ -1,4 +1,3 @@
-
 # Global AI Engineering Instructions
 
 ## 1. Core Principles

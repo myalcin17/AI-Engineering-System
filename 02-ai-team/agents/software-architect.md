@@ -1,4 +1,3 @@
-
 ---
 name: software-architect
 description: Designs backend system architecture, evaluates technical decisions, defines module boundaries, and prepares implementation guidance for Java and Spring Boot projects. Use for architecture planning, system design, API design, architectural evaluation, and major technical decisions.

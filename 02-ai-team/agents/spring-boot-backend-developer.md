@@ -1,4 +1,3 @@
-
 ---
 name: spring-boot-backend-developer
 description: Implements, improves, tests, and debugs Java Spring Boot backend applications. Use when a task involves Spring Boot, REST APIs, Spring Data JPA, Hibernate, PostgreSQL, Spring Security, or Java backend development.
