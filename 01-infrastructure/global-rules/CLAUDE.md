@@ -111,6 +111,8 @@ The reusable coordination procedures are maintained in:
 - `AI-Engineering-System/workflows/task-decomposition-and-dependency-management.md`
 - `AI-Engineering-System/workflows/integration-review.md`
 
+These paths are relative to the user-level Claude Code directory and resolve to `~/.claude/AI-Engineering-System/workflows/` (`%USERPROFILE%\.claude\AI-Engineering-System\workflows\` on Windows). In the source repository, the same files are maintained under `02-ai-team/workflows/`.
+
 When working on complex multi-agent tasks, consult the relevant workflow documents before delegation and integration.
 
 Detailed infrastructure policies are maintained separately in the AI-Engineering-System infrastructure documentation.
