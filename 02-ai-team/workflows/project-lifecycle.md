@@ -1,0 +1,174 @@
+# Project Lifecycle & Project Context
+
+## 1. Purpose
+
+This document defines the Layer 3 project context: which documents a project repository contains, who owns them, when they are created and updated, and how a project moves from idea to maintenance.
+
+It complements:
+
+- `agent-coordination.md`
+- `agent-skill-mapping.md`
+- `task-decomposition-and-dependency-management.md`
+- `integration-review.md`
+
+Layer boundaries:
+
+- Layer 1 (global rules and infrastructure policies) defines general behavior, Git, security, MCP, and Hooks rules.
+- Layer 2 (Agents, Skills, and workflows) defines roles, technical procedures, and coordination.
+- Layer 3 contains only project-specific facts: scope, requirements, stack, commands, conventions, architecture, and decisions.
+
+Project documents must not repeat Layer 1 or Layer 2 content. Reference it instead.
+
+## 2. Project Repository Structure
+
+Every project has its own repository. Project documents live in that repository, next to the code, not in the AI-Engineering-System management repository.
+
+```
+<project-repo>/
+├── README.md                  core
+├── CLAUDE.md                  core
+├── CLAUDE.local.md            optional, personal, ignored by Git
+├── CHANGELOG.md               triggered
+├── .claude/rules/*.md         triggered
+└── docs/
+    ├── requirements.md        core
+    ├── architecture.md        created in Phase 1
+    ├── adr/NNNN-<title>.md    triggered
+    ├── designs/<feature>.md   triggered
+    ├── test-strategy.md       triggered
+    └── operations.md          triggered
+```
+
+Core documents exist from Phase 0. `docs/architecture.md` is created in Phase 1. Every other document is created only when its trigger in Section 5 occurs. Do not create empty or placeholder documents.
+
+## 3. Single Source of Truth
+
+Each kind of information has exactly one authoritative location. Other documents reference it by path or ID and never copy its content.
+
+| Information | Authoritative source | Not in Markdown |
+|---|---|---|
+| API contract | OpenAPI generated from code, or a committed `openapi.yaml` in contract-first projects | No hand-written endpoint lists |
+| Database schema | Migration files (Flyway or Liquibase) | No table or column documentation |
+| Test coverage and results | Test code and test reports | No copied test results |
+| Dependencies and versions | Build file (`pom.xml` or `build.gradle`) | Only the stack summary in `README.md` |
+| Commands and configuration names | `README.md` | Not repeated in `CLAUDE.md` (imported instead) |
+| Requirements | `docs/requirements.md` (IDs `FR-xx`, `NFR-xx`) | Designs and tests reference IDs, not text |
+| Architecture overview | `docs/architecture.md` | Rationale belongs in ADRs |
+| Significant decisions | `docs/adr/` | Not re-explained elsewhere |
+| Feature designs | `docs/designs/` | Not copied into requirements |
+
+## 4. Document Ownership
+
+Each document has one owner. Other agents contribute through the Orchestrator, as defined in `agent-coordination.md`.
+
+| Document | Owner | Contributors / approval |
+|---|---|---|
+| `README.md` | Orchestrator creates; Spring Boot Backend Developer maintains commands and configuration names | — |
+| `CLAUDE.md` | Orchestrator | User approves changes |
+| `docs/requirements.md` | Orchestrator | User approves; QA Expert reviews testability |
+| `docs/architecture.md` | Software Architect | Database Architect provides data input; user approves |
+| `docs/adr/` | Software Architect; Database Architect for detailed database decisions | User approves significant decisions |
+| `docs/designs/` | Agent applying `feature-design` (see `agent-skill-mapping.md`) | User approves before implementation |
+| `docs/test-strategy.md` | QA Expert | Test Automator provides automation input |
+| `docs/operations.md` | Spring Boot Backend Developer | — |
+| `CHANGELOG.md` | Orchestrator | — |
+| `.claude/rules/*.md` | Orchestrator | User approves |
+| Migration files | Database Architect | — |
+
+Test Automator owns test code and test results, not Markdown documents. Code Reviewer owns no document; it reports outdated or missing documentation as review findings within its existing role.
+
+## 5. Document Creation Triggers
+
+| Document | Create when |
+|---|---|
+| `docs/architecture.md` | Phase 1 begins. Use only the arc42 sections the project needs, with C4 context and container diagrams in Mermaid. |
+| `docs/adr/NNNN-<title>.md` | A decision is costly to reverse: technology stack, new infrastructure or technology, security model, module boundaries, data ownership, or deviation from an established convention. ADR-0001 records the initial stack in Phase 1. |
+| `docs/designs/<feature>.md` | The `feature-design` Skill applies, according to its own When to Use section. |
+| `docs/test-strategy.md` | Before the first release is planned or when the second significant feature starts, whichever happens first. |
+| `docs/operations.md` | The application is first run outside a local development environment. |
+| `CHANGELOG.md` | The first versioned release is prepared. |
+| `.claude/rules/<topic>.md` | A convention applies only to specific paths and has had to be repeated. Use `paths` frontmatter. |
+
+### ADR Format
+
+Use the Nygard format: Title, Status, Context, Decision, Consequences.
+
+- Number ADRs sequentially (`0001`, `0002`, ...). Never reuse a number.
+- Keep each ADR to one decision and one or two pages.
+- Do not edit an accepted ADR's decision. Record a change as a new ADR and mark the old one `Superseded by NNNN`.
+- List ADRs in the decisions section of `docs/architecture.md`.
+
+## 6. Documentation Update Rules
+
+Update documentation in the same change set as the code that makes it outdated. Before an integration is reported as passed, the Orchestrator performs this documentation impact check:
+
+| Change | Update | Owner |
+|---|---|---|
+| New, changed, or removed requirement | `docs/requirements.md` | Orchestrator |
+| Build, test, run command, or configuration name | `README.md` | Spring Boot Backend Developer |
+| Module boundary, integration, or crosscutting concept | `docs/architecture.md` | Software Architect |
+| Significant decision (Section 5) | New ADR | Software Architect or Database Architect |
+| Test levels, environments, or release criteria | `docs/test-strategy.md` | QA Expert |
+| Deployment, environment variables, or recovery steps | `docs/operations.md` | Spring Boot Backend Developer |
+| Stack, project convention, approval point, or active conditional Skill | `CLAUDE.md` | Orchestrator |
+| Lifecycle phase change | `CLAUDE.md` | Orchestrator |
+
+Rules:
+
+- Do not update documents for changes that do not affect them.
+- Remove outdated statements instead of adding contradicting ones.
+- When a document is created, add it to the Documentation section of `README.md`.
+- Keep `CLAUDE.md` under 200 lines.
+
+## 7. Lifecycle Phases
+
+Delegation, handoffs, and integration in every phase follow the existing Layer 2 workflows. Actions that require approval under the security policy still require it in every phase.
+
+| Phase | Agents | Outputs | Gate |
+|---|---|---|---|
+| 0. Initiation | Orchestrator with the user; QA Expert reviews testability | Project repository, `README.md`, `CLAUDE.md`, draft `docs/requirements.md` | **G1:** Scope and requirements approved |
+| 1. Architecture | Software Architect; Database Architect for the initial data model | `docs/architecture.md`, ADR-0001, further ADRs when triggered | **G2:** Architecture and ADRs approved |
+| 2. Project skeleton | Spring Boot Backend Developer; Database Architect for the first migration | Buildable project, first migration, CI when required, commands in `README.md` | **G3:** New dependencies or tools approved; first commit authorized |
+| 3. Feature cycle (repeats) | See Section 8 | Code, migrations, tests, updated documents, integration report | **G4:** Design approved · **G5:** Commit or merge authorized |
+| 4. Release | QA Expert for release readiness; Spring Boot Backend Developer for `docs/operations.md`; Orchestrator for `CHANGELOG.md` | Release readiness assessment, operational documentation | **G6:** Release or deployment approved |
+| 5. Maintenance | Specialist owning the affected area, using `debugging-root-cause-analysis` for defects | Fixes, superseding ADRs when decisions change | Gates G4–G6 as applicable |
+
+G4 applies only when a design document was created under Section 5.
+
+## 8. Feature Cycle
+
+1. Orchestrator links the feature to requirement IDs.
+2. Software Architect produces the design when `feature-design` applies. Gate G4.
+3. Database Architect designs and writes required migrations.
+4. Spring Boot Backend Developer implements the feature with its tests. In parallel, QA Expert prepares test scenarios.
+5. Test Automator implements and runs the approved automated tests.
+6. Code Reviewer reviews independently.
+7. Orchestrator performs `integration-review.md` including the documentation impact check (Section 6). Gate G5.
+
+Skip steps that the feature does not need. Task assignment, dependencies, and parallel execution follow `task-decomposition-and-dependency-management.md`.
+
+## 9. Project Bootstrap
+
+Templates are deployed to `~/.claude/AI-Engineering-System/templates/`.
+
+1. Confirm the project's own repository location with the user. Never create a project inside the AI-Engineering-System management repository.
+2. Copy the templates without overwriting existing files:
+   - `README.md` → `README.md`
+   - `CLAUDE.template.md` → `CLAUDE.md`
+   - `docs/requirements.md` → `docs/requirements.md`
+3. Fill in the placeholders from information confirmed by the user or found in the repository. Do not invent requirements, versions, or commands. Mark unknown values `TBD`.
+4. Remove template guidance comments and sections that do not apply.
+5. Add `CLAUDE.local.md` to `.gitignore`.
+6. Set the lifecycle phase in `CLAUDE.md` to Phase 0 and request Gate G1.
+
+For an existing project, inspect the code first, derive the documents from it, and merge into existing files instead of replacing them.
+
+## 10. Maintenance of This Workflow
+
+Update this document only when:
+
+- The document set, ownership, or triggers prove insufficient in real projects.
+- An agent's responsibilities or a Skill's output location change.
+- A Layer 1 or Layer 2 change affects project context.
+
+Do not add documents to the core set unless every project needs them.

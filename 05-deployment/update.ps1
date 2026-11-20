@@ -11,7 +11,8 @@ $skillsSource = Join-Path $repoRoot '02-ai-team/skills'
 $sourceMap = @(
     @{ Source = $agentsSource; Destination = (Join-Path $ClaudeHome 'agents') },
     @{ Source = (Join-Path $repoRoot '01-infrastructure'); Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/infrastructure') },
-    @{ Source = (Join-Path $repoRoot '02-ai-team/workflows'); Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/workflows') }
+    @{ Source = (Join-Path $repoRoot '02-ai-team/workflows'); Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/workflows') },
+    @{ Source = (Join-Path $repoRoot '03-projects/templates'); Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/templates') }
 )
 
 foreach ($entry in $sourceMap) {

@@ -11,9 +11,10 @@ $agentsSource = Join-Path $repoRoot '02-ai-team/agents'
 $skillsSource = Join-Path $repoRoot '02-ai-team/skills'
 $infraSource = Join-Path $repoRoot '01-infrastructure'
 $workflowsSource = Join-Path $repoRoot '02-ai-team/workflows'
+$templatesSource = Join-Path $repoRoot '03-projects/templates'
 $globalInstructionsSource = Join-Path $infraSource 'global-rules/CLAUDE.md'
 
-foreach ($required in @($agentsSource, $skillsSource, $infraSource, $workflowsSource, $globalInstructionsSource)) {
+foreach ($required in @($agentsSource, $skillsSource, $infraSource, $workflowsSource, $templatesSource, $globalInstructionsSource)) {
     if (-not (Test-Path -LiteralPath $required)) { throw "Required source path is missing: $required" }
 }
 
@@ -43,7 +44,8 @@ if (-not $SkipBackup -and (Test-Path -LiteralPath $ClaudeHome)) {
 $targets = @(
     @{ Source = $agentsSource; Destination = (Join-Path $ClaudeHome 'agents') },
     @{ Source = $infraSource; Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/infrastructure') },
-    @{ Source = $workflowsSource; Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/workflows') }
+    @{ Source = $workflowsSource; Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/workflows') },
+    @{ Source = $templatesSource; Destination = (Join-Path $ClaudeHome 'AI-Engineering-System/templates') }
 )
 
 foreach ($target in $targets) {
@@ -87,5 +89,5 @@ else {
     Write-Host 'Initial deployment completed.'
 }
 Write-Host "Claude Code directory: $ClaudeHome"
-Write-Host "Agents, $($skillFolders.Count) Skills, infrastructure reference docs, and workflows were processed."
+Write-Host "Agents, $($skillFolders.Count) Skills, infrastructure reference docs, workflows, and project templates were processed."
 Write-Host 'MCP servers and Hooks were NOT activated. No settings.json permissions were changed.'
