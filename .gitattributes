@@ -1,0 +1,2 @@
+# Markdown files (agents, skills, workflows, documentation) use LF line endings.
+*.md text eol=lf
