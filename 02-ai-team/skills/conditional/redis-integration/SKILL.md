@@ -88,8 +88,8 @@ Always verify compatibility with the actual Spring Boot and Redis versions.
 - Do not assume cache contents are always current.
 - Do not implement unsafe distributed locks.
 - Do not introduce Redis Cluster, Sentinel, or additional infrastructure without justification and approval.
-- Coordinate database schema and persistence decisions with the Database Architect.
-- Coordinate messaging architecture with the Kafka/Event-Driven skill when applicable.
+- Identify database schema or persistence decisions requiring Database Architect input and report them to the main Claude session.
+- Identify messaging architecture dependencies and report them to the main Claude session.
 
 ## Expected Output
 

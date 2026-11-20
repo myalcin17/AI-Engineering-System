@@ -102,8 +102,8 @@ Always verify compatibility with the actual Spring Boot, Spring Kafka, and Kafka
 - Do not ignore duplicate messages, consumer rebalances, or poison messages.
 - Do not introduce Kafka Streams, schema registry, or additional infrastructure without justification.
 - Do not change existing event contracts without considering consumer compatibility.
-- Coordinate database consistency and outbox decisions with the Database Architect.
-- Coordinate Redis-related caching and coordination with the Redis Integration skill.
+- Identify database consistency or outbox decisions requiring Database Architect input and report them to the main Claude session.
+- Identify Redis-related caching or coordination dependencies and report them to the main Claude session.
 
 ## Expected Output
 

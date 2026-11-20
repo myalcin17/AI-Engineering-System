@@ -117,7 +117,9 @@ When changing persistence behavior:
 
 ## 9. Boundaries and Handoffs
 
-This Skill owns JPA/Hibernate persistence mapping and ORM behavior.
+This Skill provides JPA/Hibernate persistence-mapping procedures. The
+Spring Boot Backend Developer owns application-code implementation, while
+the Database Architect owns physical schema and major data-model decisions.
 
 - spring-boot-api-development:
   REST endpoints, request/response DTOs, and HTTP contracts.

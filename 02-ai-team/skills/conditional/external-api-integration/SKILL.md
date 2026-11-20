@@ -112,8 +112,8 @@ Always verify compatibility with the actual Spring Boot, Spring Framework, and S
 - Do not trust external API responses or webhook payloads without validation.
 - Do not expose secrets or sensitive provider data in logs.
 - Do not create an event-driven architecture solely for a simple HTTP integration.
-- Coordinate durable asynchronous processing with the Kafka/Event-Driven skill when required.
-- Coordinate API contract changes with the Spring Boot API Development skill.
+- Identify when durable asynchronous processing requires Kafka/Event-Driven expertise and report that dependency to the main Claude session.
+- Identify API contract changes that affect Spring Boot API Development and report that dependency to the main Claude session.
 
 ## Expected Output
 

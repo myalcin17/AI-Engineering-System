@@ -99,10 +99,10 @@ Always verify SDK compatibility and the actual storage provider's API.
 - Do not make private files publicly accessible by default.
 - Do not assume database transactions cover object-storage operations.
 - Do not add a message broker solely for ordinary file uploads.
-- Coordinate metadata schema and migrations with PostgreSQL Engineering.
-- Coordinate upload/download API contracts with Spring Boot API Development.
-- Coordinate authentication and file ownership checks with Spring Security JWT.
-- Coordinate container-specific storage configuration with Docker Containerization.
+- Identify metadata schema or migration work and report the PostgreSQL Engineering dependency to the main Claude session.
+- Identify upload/download API contract work and report the Spring Boot API Development dependency to the main Claude session.
+- Identify authentication or file-ownership work and report the Spring Security JWT dependency to the main Claude session.
+- Identify container-specific storage configuration work and report the Docker Containerization dependency to the main Claude session.
 
 ## Expected Output
 

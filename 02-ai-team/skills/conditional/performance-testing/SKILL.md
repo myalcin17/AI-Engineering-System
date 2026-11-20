@@ -114,11 +114,11 @@ Always verify tool and runtime compatibility with the project.
 - Do not confuse load-generator limitations with application limitations.
 - Do not change application architecture solely to improve synthetic benchmark results.
 - Do not modify application code during a measurement run unless the test explicitly evaluates that change.
-- Coordinate test strategy with QA Expert.
-- Coordinate test implementation with Test Automator.
+- Align performance-test objectives and acceptance criteria with the QA Expert's test strategy; report unresolved scope decisions to the main Claude session.
+- Identify automated performance-test implementation work for the Test Automator and report it to the main Claude session.
 - Use Observability & Monitoring for application telemetry.
 - Use Debugging Root Cause Analysis when investigating identified defects.
-- Coordinate pipeline execution with CI/CD Pipeline when performance tests are automated.
+- Identify CI/CD pipeline changes required for automated performance tests and report them to the main Claude session.
 
 ## Expected Output
 

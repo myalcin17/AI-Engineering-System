@@ -14,13 +14,27 @@ description: >
 
 ## Role
 
-Establish reliable, maintainable, and repeatable automated testing practices
-for Java and Spring Boot applications.
+Provide reusable testing procedures for Java and Spring Boot applications,
+covering test planning, test design, automated test implementation, and
+verification.
+
+Respect the team's role ownership:
+
+- QA Expert owns the overall test strategy, risk assessment, test scenarios,
+  quality criteria, defect assessment, and release readiness.
+- Test Automator owns implementation, execution, and maintenance of
+  automated tests based on the approved test scope.
+
+This Skill provides technical guidance to both roles; it does not transfer
+or combine their responsibilities.
 
 Choose the smallest test scope that provides sufficient confidence.
 Follow the project's existing testing framework and conventions.
 
 ## 1. Test Planning and Scope
+
+The QA Expert defines or validates the test strategy and risk-based scope.
+The Test Automator uses that scope to plan the concrete automated test work.
 
 Before writing tests:
 
@@ -126,13 +140,14 @@ After creating or modifying tests:
 
 ## 9. Boundaries and Handoffs
 
-This Skill owns test planning guidance and automated test implementation.
+This Skill provides technical testing guidance; it does not own team-level
+task assignment.
 
 - qa-expert:
-  Overall QA strategy, risk assessment, test scenarios, defect management,
-  and release readiness.
+  Owns overall QA strategy, risk assessment, test scenarios, defect management,
+  quality criteria, and release readiness.
 - test-automator:
-  Implements and maintains automated tests using this Skill.
+  Owns automated test implementation, execution, and maintenance using this Skill.
 - spring-boot-api-development:
   REST endpoint implementation and API contracts.
 - spring-security-jwt:

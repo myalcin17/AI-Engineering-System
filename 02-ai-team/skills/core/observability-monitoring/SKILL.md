@@ -73,7 +73,7 @@ Always verify compatibility with the actual Spring Boot and library versions in 
 - Do not expose management endpoints or sensitive diagnostic data publicly.
 - Do not create high-cardinality metrics.
 - Do not duplicate existing instrumentation.
-- Do not modify deployment pipelines or Docker infrastructure unless explicitly required; coordinate with the CI/CD or Docker responsibilities.
+- Do not modify deployment pipelines or Docker infrastructure unless explicitly required. Identify related CI/CD or Docker work and report the dependency to the main Claude session.
 - Do not turn observability work into a general debugging investigation. Use the debugging skill for root-cause analysis.
 - Do not add tests unrelated to the observability changes.
 

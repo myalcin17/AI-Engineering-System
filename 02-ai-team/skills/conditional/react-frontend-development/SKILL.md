@@ -102,9 +102,9 @@ Always verify library compatibility with the existing project.
 - Do not duplicate backend API contracts when a shared contract or generated client is available.
 - Do not expose secrets in frontend code.
 - Do not replace the existing UI framework or styling system without justification and approval.
-- Coordinate API contract changes with the Spring Boot API Development skill.
-- Coordinate authentication behavior with the Spring Security JWT skill.
-- Coordinate test strategy and test implementation with Testing Strategy & Automation.
+- Identify API contract dependencies and report them to the main Claude session for routing to the appropriate specialist.
+- Identify authentication integration dependencies and report them to the main Claude session for routing to the appropriate specialist.
+- Identify frontend test strategy or automation dependencies and report them to the main Claude session for routing to QA Expert or Test Automator.
 
 ## Expected Output
 

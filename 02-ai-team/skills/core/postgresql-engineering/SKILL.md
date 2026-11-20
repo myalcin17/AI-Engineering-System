@@ -140,8 +140,9 @@ Before applying database changes:
 
 ## 9. Boundaries and Handoffs
 
-This Skill owns PostgreSQL schema design, SQL, indexes, constraints,
-and database migration engineering.
+This Skill provides PostgreSQL engineering procedures. The Database Architect
+owns detailed database design decisions; the Spring Boot Backend Developer
+implements application-layer persistence integration.
 
 - jpa-hibernate:
   Java entities, ORM mappings, relationships, and persistence-context behavior.
