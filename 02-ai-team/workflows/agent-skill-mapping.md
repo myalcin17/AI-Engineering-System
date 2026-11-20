@@ -1,0 +1,189 @@
+# Agent–Skill Mapping
+
+## 1. Purpose
+
+This document defines how the AI Software Team selects and assigns its shared Skills to specialist agents.
+
+It establishes recommended Skill usage, not mandatory permanent assignments.
+
+Skills remain available in the shared library. The Orchestrator selects Skills according to the actual task requirements.
+
+This document complements:
+
+- `agent-coordination.md`
+- Individual agent definitions
+- Core and conditional Skill definitions
+
+## 2. Skill Selection Principles
+
+The Orchestrator must follow these rules:
+
+1. Select Skills based on the task, not merely on agent availability.
+2. Use only Skills that provide relevant expertise or a distinct procedure.
+3. Do not load all Skills by default.
+4. Do not preload Skills into every agent.
+5. Allow multiple agents to use the same Skill when their responsibilities require it.
+6. Do not introduce a technology simply because a related Skill exists.
+7. Prefer the smallest useful Skill combination.
+8. Use conditional Skills only when the project architecture or task explicitly requires them.
+9. Do not use a Skill as a substitute for an agent's defined responsibility.
+10. If a Skill conflicts with an approved project decision or architecture contract, escalate the conflict rather than silently overriding the decision.
+
+## 3. Core Agent–Skill Mapping
+
+The following matrix defines the recommended relationship between agents and core Skills.
+
+| Agent | Primary Skills | Additional Skills When Relevant |
+|---|---|---|
+| Software Architect | feature-design | observability-monitoring, postgresql-engineering |
+| Database Architect | postgresql-engineering, jpa-hibernate | debugging-root-cause-analysis |
+| Spring Boot Backend Developer | spring-boot-api-development, jpa-hibernate, debugging-root-cause-analysis | spring-security-jwt, postgresql-engineering, docker-containerization, ci-cd-pipeline, observability-monitoring |
+| QA Expert | testing-strategy-and-automation | debugging-root-cause-analysis, observability-monitoring |
+| Test Automator | testing-strategy-and-automation, debugging-root-cause-analysis | docker-containerization, ci-cd-pipeline |
+| Code Reviewer | debugging-root-cause-analysis | spring-boot-api-development, spring-security-jwt, jpa-hibernate, postgresql-engineering, testing-strategy-and-automation |
+
+## 4. Conditional Skill Mapping
+
+Conditional Skills are activated only when their corresponding technology or task is relevant.
+
+| Conditional Skill | Primary Agent | Additional Agent |
+|---|---|---|
+| redis-integration | Spring Boot Backend Developer | Software Architect |
+| kafka-event-driven | Spring Boot Backend Developer | Software Architect |
+| external-api-integration | Spring Boot Backend Developer | Software Architect |
+| react-frontend-development | Spring Boot Backend Developer | Software Architect, QA Expert, Test Automator |
+| file-storage-integration | Spring Boot Backend Developer | Database Architect, Software Architect |
+| performance-testing | QA Expert | Test Automator, Software Architect |
+
+The primary agent owns the main technical work within its role. Additional agents contribute only within their respective responsibilities.
+
+## 5. Agent Responsibilities When Using Shared Skills
+
+A shared Skill does not transfer ownership of an agent's responsibilities.
+
+### Software Architect
+
+- Uses feature-design to structure features and define technical boundaries.
+- Defines architectural contracts and integration requirements.
+- Uses database and observability guidance when evaluating architectural decisions.
+- Does not replace Database Architect in detailed schema design.
+- Does not implement backend features.
+
+### Database Architect
+
+- Uses postgresql-engineering for relational database design and migration decisions.
+- Uses jpa-hibernate to evaluate persistence mapping and ORM implications.
+- Owns database design deliverables.
+- Does not implement general application services or API controllers.
+
+### Spring Boot Backend Developer
+
+- Uses spring-boot-api-development for REST API implementation.
+- Uses jpa-hibernate for entity mapping, repositories, and persistence behavior.
+- Uses spring-security-jwt when implementing authentication and authorization.
+- Uses postgresql-engineering for database integration and transaction-related implementation.
+- Uses infrastructure Skills only when the assigned task includes those concerns.
+- Does not independently redefine approved architecture or database contracts.
+
+### QA Expert
+
+- Uses testing-strategy-and-automation to define test strategy, coverage, risk, and acceptance criteria.
+- Uses debugging-root-cause-analysis to investigate reported defects.
+- Uses observability-monitoring when evaluating operational quality and diagnostic requirements.
+- Owns test strategy and quality assessment, not test implementation.
+
+### Test Automator
+
+- Uses testing-strategy-and-automation to implement the approved test strategy.
+- Uses debugging-root-cause-analysis when diagnosing failing tests.
+- Uses Docker and CI/CD Skills when test execution requires containerized or pipeline integration.
+- Owns automated test implementation and execution.
+- Does not redefine the overall QA strategy without coordination.
+
+### Code Reviewer
+
+- Uses debugging-root-cause-analysis when investigating potential defects.
+- Uses relevant technical Skills to evaluate implementation against established conventions.
+- Reviews security, persistence, API, and testing concerns within the assigned scope.
+- Does not take over implementation or modify reviewed files without explicit authorization.
+
+## 6. Skill Selection by Task Type
+
+The Orchestrator may use the following task-oriented guidance.
+
+| Task Type | Recommended Agents | Relevant Skills |
+|---|---|---|
+| New feature design | Software Architect | feature-design |
+| REST endpoint implementation | Backend Developer | spring-boot-api-development |
+| Authentication and authorization | Backend Developer, Security review through Code Reviewer | spring-security-jwt |
+| Entity and repository implementation | Backend Developer, Database Architect when design is needed | jpa-hibernate, postgresql-engineering |
+| Database schema or migration | Database Architect | postgresql-engineering |
+| Test strategy | QA Expert | testing-strategy-and-automation |
+| Automated test implementation | Test Automator | testing-strategy-and-automation |
+| Production or development defect investigation | Relevant specialist, Code Reviewer when needed | debugging-root-cause-analysis |
+| Containerization | Backend Developer | docker-containerization |
+| CI/CD pipeline setup | Backend Developer, Test Automator | ci-cd-pipeline |
+| Monitoring and diagnostics | Software Architect, Backend Developer | observability-monitoring |
+| Redis integration | Backend Developer, Software Architect when architectural evaluation is needed | redis-integration |
+| Kafka integration | Backend Developer, Software Architect when architectural evaluation is needed | kafka-event-driven |
+| External service integration | Backend Developer | external-api-integration |
+| React frontend implementation | Backend Developer within frontend/backend boundary, with relevant QA support | react-frontend-development |
+| File storage implementation | Backend Developer, Database Architect for metadata design | file-storage-integration |
+| Load and performance testing | QA Expert, Test Automator | performance-testing |
+
+This table is a routing guide. The Orchestrator must still evaluate actual dependencies, scope, and project architecture before delegation.
+
+## 7. Skill Combination Rules
+
+Multiple Skills may be selected for a task when each contributes a distinct responsibility.
+
+Examples:
+
+### Example A: New secured REST endpoint
+
+- spring-boot-api-development
+- spring-security-jwt
+- jpa-hibernate
+
+Use only the Skills relevant to the endpoint's actual security and persistence requirements.
+
+### Example B: Database migration
+
+- postgresql-engineering
+- jpa-hibernate, if ORM mappings are affected
+
+Database Architect owns the migration design. Backend Developer updates affected application code when assigned.
+
+### Example C: Automated integration testing
+
+- testing-strategy-and-automation
+- docker-containerization, if containers are required
+- debugging-root-cause-analysis, if failures need investigation
+
+Do not load unrelated Skills simply because they appear in the same workflow.
+
+## 8. Orchestrator Decision Process
+
+Before delegating a task, the Orchestrator must:
+
+1. Identify the task type and required outcome.
+2. Determine which specialist agent owns the work.
+3. Identify the Skills that directly support the task.
+4. Check whether any conditional technology is actually required.
+5. Identify dependencies and possible parallel work.
+6. Assign file ownership and task boundaries.
+7. Provide only the necessary context and contracts.
+8. Define expected deliverables and acceptance criteria.
+
+After execution, the Orchestrator collects outputs and coordinates integration review according to `agent-coordination.md`.
+
+## 9. Maintenance
+
+Update this mapping only when:
+
+- A new agent is introduced or an existing agent's responsibility changes.
+- A Skill is added, removed, or significantly redefined.
+- Repeated task execution reveals a genuine routing gap.
+- Responsibility overlaps or conflicts are identified.
+
+Do not create permanent agent-to-skill assignments merely to make the mapping appear complete.
