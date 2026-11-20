@@ -12,9 +12,10 @@ This package deploys the management repository's reusable Agents and Skills to t
 - `02-ai-team/skills/core/<skill-name>/` and `conditional/<skill-name>/` → `%USERPROFILE%\.claude\skills\<skill-name>\` (the `core`/`conditional` grouping folders are not copied; each Skill is deployed directly under `skills`)
 - `01-infrastructure/` → `%USERPROFILE%\.claude\AI-Engineering-System\infrastructure\`
 - `02-ai-team/workflows/` → `%USERPROFILE%\.claude\AI-Engineering-System\workflows\`
+- `03-projects/templates/` → `%USERPROFILE%\.claude\AI-Engineering-System\templates\` (project bootstrap templates used by `project-lifecycle.md`)
 - `01-infrastructure/global-rules/CLAUDE.md` → `%USERPROFILE%\.claude\CLAUDE.md` only if no global file exists, unless `-ReplaceGlobalInstructions` is explicitly supplied.
 
-Agents and Skills are deployed globally so they can be reused across projects. Project-specific Layer 3 context is deliberately not deployed globally.
+Agents and Skills are deployed globally so they can be reused across projects. Project-specific Layer 3 context is deliberately not deployed globally; it lives in each project's own repository. Only the reusable, project-neutral templates are deployed. The CLAUDE template is named `CLAUDE.template.md` so Claude Code does not load it as instructions.
 
 ## Before Claude Code is installed
 
@@ -64,7 +65,7 @@ Backups are stored outside the repository in `%USERPROFILE%\AI-Engineering-Syste
 - No Hooks are registered or executed.
 - No `settings.json` permissions are created or modified.
 - No project files are modified.
-- No Layer 3 project context is copied globally.
+- No Layer 3 project context is copied globally; only project-neutral templates are.
 - No stale destination files are automatically deleted.
 - Existing global `CLAUDE.md` is preserved by default.
 
@@ -76,6 +77,6 @@ Get-ChildItem "$HOME\.claude\skills" -Directory | ForEach-Object { Test-Path (Jo
 Get-ChildItem "$HOME\.claude\AI-Engineering-System" -Recurse
 ```
 
-Expected current counts: 6 Agent Markdown files and 16 `SKILL.md` files. If the source repository changes later, verify against the current source rather than relying on these historical counts.
+Expected current counts: 6 Agent Markdown files, 16 `SKILL.md` files, 5 workflow files, and 3 template files. If the source repository changes later, verify against the current source rather than relying on these historical counts.
 
 After Claude Code is installed, start it from a project and use `/agents` to inspect the available subagents. Use `/status` to inspect loaded settings. Claude Code may require a new session to discover some configuration changes.

@@ -116,6 +116,10 @@ Where applicable:
 
 Do not claim a build, test, or execution check succeeded without observing its actual result.
 
+### 4.6 Documentation Impact
+
+- Has the documentation impact check in `project-lifecycle.md` (Section 6) been performed?
+
 ## 5. Integration Conflict Resolution
 
 When incompatible outputs are identified:
