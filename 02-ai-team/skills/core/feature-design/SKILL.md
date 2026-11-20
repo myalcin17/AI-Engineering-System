@@ -12,7 +12,7 @@ Prepare implementation-ready feature designs for existing or new software projec
 
 Focus on understanding requirements, identifying affected components, evaluating design choices, and producing actionable implementation plans.
 
-Do not implement the feature. Hand implementation to the appropriate specialist agent.
+Do not implement the feature. Hand implementation planning and specialist requirements to the main Claude session.
 
 ## Workflow
 
@@ -59,13 +59,20 @@ Evaluate relevant concerns:
 - Testing requirements.
 - Performance and scalability when relevant.
 
-Delegate architecture-level decisions to Software Architect and database-specific decisions to Database Architect when needed.
+Identify when specialist input is required:
+
+- Software Architect: overall architecture, module boundaries, and major architectural decisions.
+- Database Architect: detailed database schema, relationships, constraints, indexes, and migration design.
+
+Report these specialist requirements to the main Claude session. The main session coordinates and assigns specialist work according to the team coordination workflow.
+
+Do not make decisions outside the scope of this Skill's ownership or present unresolved specialist decisions as finalized.
 
 Do not introduce Redis, Kafka, microservices, or other infrastructure without a justified requirement.
 
 Present alternatives only when a meaningful technical decision exists. Explain trade-offs and identify the recommended approach.
 
-Obtain user approval before major architectural changes or new infrastructure dependencies.
+Flag major architectural changes and new infrastructure dependencies for user approval through the main Claude session.
 
 ### 4. Prepare the Feature Design
 
@@ -101,6 +108,8 @@ Keep tasks small enough to implement and verify independently.
 
 Do not prescribe exact file paths before inspecting the project.
 
+Identify blocking dependencies and tasks that can be performed in parallel. Leave final task assignment and execution ordering to the main Claude session.
+
 ### 6. Save and Validate
 
 Save the design under the project's existing documentation convention.
@@ -115,11 +124,22 @@ Before handoff, verify:
 - Existing architecture and conventions are respected.
 - Dependencies and assumptions are explicit.
 - Tasks are ordered and actionable.
+- Specialist decisions and unresolved questions are clearly identified.
 - No unapproved infrastructure or architectural changes are included.
 
 ### 7. Handoff
 
 Provide the completed design and implementation task list to the main Claude session.
+
+Include:
+
+- Feature design document location.
+- Confirmed requirements and assumptions.
+- Recommended implementation approach.
+- Implementation tasks and dependencies.
+- Required specialist input.
+- Unresolved decisions and risks.
+- Acceptance criteria and testing requirements.
 
 The main session coordinates the appropriate specialists:
 
@@ -132,7 +152,7 @@ The main session coordinates the appropriate specialists:
 
 Use other Skills only when their specific technical procedures are needed.
 
-Do not duplicate specialist responsibilities or begin implementation without the user's approval.
+Do not duplicate specialist responsibilities or begin implementation as part of this Skill. Completion of the design does not automatically authorize implementation. The main Claude session must follow the user's authorization and the team coordination workflow before proceeding.
 
 ## Boundaries
 
@@ -141,4 +161,5 @@ Do not duplicate specialist responsibilities or begin implementation without the
 - Do not ask unnecessary questions when the answer is available in the repository.
 - Do not force every feature through every design section.
 - Do not create unnecessary abstractions or infrastructure.
+- Do not make specialist decisions outside this Skill's ownership.
 - Do not mark a design as approved without user confirmation.
