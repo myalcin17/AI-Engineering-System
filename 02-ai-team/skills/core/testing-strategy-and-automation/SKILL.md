@@ -6,34 +6,74 @@ description: >
   REST APIs, validating persistence behavior, preparing test data, or
   evaluating test quality. Uses JUnit 5, Mockito, Spring Boot Test, MockMvc,
   and Testcontainers where appropriate. Do not use for investigating existing
-  production failures or configuring CI/CD pipelines.
+  production failures, configuring CI/CD pipelines, or designing and executing
+  load, stress, spike, soak, or capacity tests.
 ---
 
 # Testing Strategy and Automation
 
 ## Role
 
-Provide reusable testing procedures for Java and Spring Boot applications,
-covering test planning, test design, automated test implementation, and
-verification.
+Provide reusable testing procedures for Java and Spring Boot applications, covering test planning, test design, automated test implementation, and verification.
 
 Respect the team's role ownership:
 
-- QA Expert owns the overall test strategy, risk assessment, test scenarios,
-  quality criteria, defect assessment, and release readiness.
-- Test Automator owns implementation, execution, and maintenance of
-  automated tests based on the approved test scope.
+- QA Expert owns the overall test strategy, risk assessment, test scenarios, quality criteria, defect assessment, and release readiness.
+- Test Automator owns implementation, execution, and maintenance of automated tests based on the approved test scope.
 
-This Skill provides technical guidance to both roles; it does not transfer
-or combine their responsibilities.
+This Skill provides technical guidance to both roles; it does not transfer or combine their responsibilities.
+
+## Objective
 
 Choose the smallest test scope that provides sufficient confidence.
+
 Follow the project's existing testing framework and conventions.
 
-## 1. Test Planning and Scope
+## When to Use
 
-The QA Expert defines or validates the test strategy and risk-based scope.
-The Test Automator uses that scope to plan the concrete automated test work.
+Use this Skill when:
+
+- Defining test coverage and test scope.
+- Writing unit, integration, or REST API tests.
+- Validating persistence behavior.
+- Preparing test data.
+- Evaluating test quality.
+
+Do not use this Skill:
+
+- For investigating existing production failures; that belongs to `debugging-root-cause-analysis`.
+- For configuring CI/CD pipelines; that belongs to `ci-cd-pipeline`.
+- For designing and executing load, stress, spike, soak, or capacity tests; that belongs to `performance-testing`.
+
+## Boundaries and Handoffs
+
+This Skill provides technical testing guidance; it does not own team-level task assignment.
+
+- QA Expert: Owns overall QA strategy, risk assessment, test scenarios, defect management, quality criteria, and release readiness.
+- Test Automator: Owns automated test implementation, execution, and maintenance using this Skill.
+
+The following Skills are complementary. Use them only when the corresponding need actually arises; they are not automatic dependencies:
+
+- `spring-boot-api-development`: REST endpoint implementation and API contracts.
+- `spring-security-jwt`: Authentication and authorization implementation.
+- `jpa-hibernate`: Entity mappings and ORM behavior.
+- `postgresql-engineering`: Database schema, SQL, indexes, and migrations.
+- `debugging-root-cause-analysis`: Root-cause investigation of existing failures.
+- `ci-cd-pipeline`: Automated execution of tests in CI/CD pipelines.
+- `performance-testing`: Load, stress, spike, soak, and capacity testing, performance measurement, and capacity analysis.
+
+Performance testing is a specialized non-functional test activity. The overall test strategy may decide that performance testing is in scope and define its objectives, but its design, workload modeling, scripts, and analysis follow `performance-testing`, not this Skill.
+
+Coordination rules:
+
+- This Skill does not direct other Skills or assign work to agents.
+- Report required specialist work and dependencies to the main Claude Code session (Orchestrator).
+
+## Workflow
+
+### 1. Test Planning and Scope
+
+The QA Expert defines or validates the test strategy and risk-based scope. The Test Automator uses that scope to plan the concrete automated test work.
 
 Before writing tests:
 
@@ -44,7 +84,7 @@ Before writing tests:
 - Prioritize tests according to business impact and technical risk.
 - Avoid writing tests that duplicate existing coverage without adding value.
 
-## 2. Test Architecture
+### 2. Test Architecture
 
 Follow the test pyramid as a general guide:
 
@@ -55,10 +95,9 @@ Follow the test pyramid as a general guide:
 
 Prefer many focused tests and a smaller number of broader tests.
 
-Do not enforce fixed test percentages. Choose test distribution according
-to project complexity, risk, and architecture.
+Do not enforce fixed test percentages. Choose test distribution according to project complexity, risk, and architecture.
 
-## 3. Unit Testing
+### 3. Unit Testing
 
 Use JUnit 5 and Mockito where appropriate.
 
@@ -72,7 +111,7 @@ Use JUnit 5 and Mockito where appropriate.
 - Keep tests deterministic and independent.
 - Avoid unnecessary Spring ApplicationContext loading.
 
-## 4. Spring Boot and API Testing
+### 4. Spring Boot and API Testing
 
 Use the smallest appropriate Spring test scope.
 
@@ -91,10 +130,9 @@ Verify:
 - Pagination, filtering, and sorting where applicable.
 - API contract compatibility.
 
-Use annotation and mocking APIs compatible with the project's
-actual Spring Boot and Spring Security versions.
+Use annotation and mocking APIs compatible with the project's actual Spring Boot and Spring Security versions.
 
-## 5. Database and Integration Testing
+### 5. Database and Integration Testing
 
 - Use Testcontainers when tests require real external infrastructure.
 - Prefer the actual PostgreSQL engine when PostgreSQL-specific behavior matters.
@@ -105,7 +143,7 @@ actual Spring Boot and Spring Security versions.
 - Clean up test resources reliably.
 - Do not connect tests to production or shared databases.
 
-## 6. Test Data and Reliability
+### 6. Test Data and Reliability
 
 - Create reusable test fixtures or data factories when they improve clarity.
 - Keep test data minimal and explicit.
@@ -115,7 +153,7 @@ actual Spring Boot and Spring Security versions.
 - Prevent tests from depending on external services or unstable network conditions.
 - Ensure parallel test execution does not introduce shared-state conflicts.
 
-## 7. Test Quality and Coverage
+### 7. Test Quality and Coverage
 
 - Evaluate whether tests verify meaningful business behavior.
 - Use coverage reports to identify potentially untested areas.
@@ -125,7 +163,7 @@ actual Spring Boot and Spring Security versions.
 - Consider mutation testing for critical logic when justified.
 - Report actual test results and coverage data only.
 
-## 8. Verification and Reporting
+### 8. Verification and Reporting
 
 After creating or modifying tests:
 
@@ -134,32 +172,22 @@ After creating or modifying tests:
 - Report the exact commands executed.
 - Separate passed, failed, skipped, and unexecuted tests.
 - Investigate failures instead of modifying assertions merely to make tests pass.
-- Do not claim tests passed unless execution confirms it.
 - Report missing infrastructure or environmental limitations explicitly.
 
-## 9. Boundaries and Handoffs
+## Expected Output
 
-This Skill provides technical testing guidance; it does not own team-level
-task assignment.
+Summarize:
 
-- qa-expert:
-  Owns overall QA strategy, risk assessment, test scenarios, defect management,
-  quality criteria, and release readiness.
-- test-automator:
-  Owns automated test implementation, execution, and maintenance using this Skill.
-- spring-boot-api-development:
-  REST endpoint implementation and API contracts.
-- spring-security-jwt:
-  Authentication and authorization implementation.
-- jpa-hibernate:
-  Entity mappings and ORM behavior.
-- postgresql-engineering:
-  Database schema, SQL, indexes, and migrations.
-- debugging-root-cause-analysis:
-  Root-cause investigation of existing failures.
-- ci-cd-pipeline:
-  Automated execution of tests in CI/CD pipelines.
+- Test scope and the risks or requirements it covers.
+- Tests added or changed, by test level (unit, integration, API, E2E).
+- Test data and infrastructure used, such as Testcontainers.
+- Exact commands executed.
+- Passed, failed, skipped, and unexecuted tests, reported separately.
+- Coverage data where actually measured.
+- Missing infrastructure, environmental limitations, and remaining risks.
 
-Do not introduce new testing infrastructure or dependencies without
-explaining the need and trade-offs. Obtain user approval before introducing
-major infrastructure changes.
+## Constraints
+
+- Do not claim tests passed unless execution confirms it.
+- Do not introduce new testing infrastructure or dependencies without explaining the need and trade-offs.
+- Obtain user approval before introducing major infrastructure changes.

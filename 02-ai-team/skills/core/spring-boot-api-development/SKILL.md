@@ -17,7 +17,49 @@ Provide consistent, maintainable REST API implementation guidance for Java Sprin
 
 Follow the existing project architecture and API conventions. Do not impose a new structure when the project already has an established pattern.
 
-## 1. Inspect Before Implementing
+## Objective
+
+Deliver REST endpoints with explicit contracts, correct HTTP semantics, consistent validation and error handling, and verified behavior.
+
+## When to Use
+
+Use this Skill when:
+
+- Creating or changing REST controllers and endpoints.
+- Defining or changing request and response DTOs and API response contracts.
+- Applying HTTP status mappings, request validation, pagination, filtering, or sorting.
+
+Do not use this Skill:
+
+- For authentication and authorization design; that belongs to `spring-security-jwt`.
+- For JPA entity modeling; that belongs to `jpa-hibernate`.
+- For database migrations; that belongs to `postgresql-engineering`.
+- For general test strategy; that belongs to `testing-strategy-and-automation`.
+
+Coordinate with those Skills only when the API change directly requires it.
+
+## Boundaries and Handoffs
+
+This Skill owns REST API implementation conventions.
+
+The Spring Boot Backend Developer owns implementation. Software Architect handles significant architecture decisions.
+
+The following Skills are complementary. Use them only when their specific responsibilities are involved; they are not automatic dependencies:
+
+- `spring-security-jwt`: Authentication and authorization changes.
+- `jpa-hibernate`: Entity relationships, ORM behavior, and persistence mapping.
+- `postgresql-engineering`: SQL, schema, indexes, and migrations.
+- `testing-strategy-and-automation`: Test design and implementation procedures.
+- `debugging-root-cause-analysis`: Diagnosing existing failures.
+
+Coordination rules:
+
+- This Skill does not direct other Skills or assign work to agents.
+- Report required specialist work and dependencies to the main Claude Code session (Orchestrator).
+
+## Workflow
+
+### 1. Inspect Before Implementing
 
 Before changing code:
 
@@ -29,7 +71,7 @@ Before changing code:
 
 Do not assume a greenfield project.
 
-## 2. API Design
+### 2. API Design
 
 Design endpoints according to REST principles:
 
@@ -43,7 +85,7 @@ Design endpoints according to REST principles:
 
 Prefer consistency with the existing API rather than introducing a new response format.
 
-## 3. Layered Implementation
+### 3. Layered Implementation
 
 Respect the project's architecture.
 
@@ -61,7 +103,7 @@ Keep business logic out of controllers. Do not access repositories directly from
 
 Do not create unnecessary abstractions or additional layers.
 
-## 4. Request Validation and Error Handling
+### 4. Request Validation and Error Handling
 
 - Use Bean Validation annotations where appropriate.
 - Validate incoming requests at the API boundary.
@@ -72,7 +114,7 @@ Do not create unnecessary abstractions or additional layers.
 
 Do not create a separate exception-handling system if the project already has one.
 
-## 5. HTTP and Response Conventions
+### 5. HTTP and Response Conventions
 
 Apply HTTP semantics correctly:
 
@@ -87,7 +129,7 @@ Avoid unnecessary ResponseEntity wrappers when the project's conventions do not 
 
 Use consistent response envelopes only when established or justified by the project.
 
-## 6. Pagination and Filtering
+### 6. Pagination and Filtering
 
 For collection endpoints:
 
@@ -99,14 +141,14 @@ For collection endpoints:
 
 Follow existing pagination response conventions.
 
-## 7. API Documentation
+### 7. API Documentation
 
 - Keep OpenAPI/Swagger documentation consistent with actual endpoint behavior.
 - Document request parameters, response schemas, status codes, and validation constraints.
 - Update API documentation when contracts change.
 - Do not document behavior that has not been implemented or verified.
 
-## 8. Verification
+### 8. Verification
 
 Before reporting completion:
 
@@ -117,22 +159,19 @@ Before reporting completion:
 - Confirm response structures match the API contract.
 - Report commands executed and actual results.
 
-Never claim that tests or builds passed without executing them.
+## Expected Output
 
-## 9. Boundaries and Handoffs
+Summarize:
 
-This Skill owns REST API implementation conventions.
+- Endpoints added or changed, with HTTP methods, paths, and status codes.
+- Request and response contract changes, including backward-compatibility impact.
+- Validation and error-handling behavior.
+- Pagination, filtering, and sorting behavior where applicable.
+- API documentation updates.
+- Verification commands executed, actual results, and remaining limitations.
 
-Use other Skills only when their specific responsibilities are involved:
+## Constraints
 
-- spring-security-jwt: Authentication and authorization changes.
-- jpa-hibernate: Entity relationships, ORM behavior, and persistence mapping.
-- postgresql-engineering: SQL, schema, indexes, and migrations.
-- testing-strategy-and-automation: Test design and implementation procedures.
-- debugging-root-cause-analysis: Diagnosing existing failures.
-
-The Spring Boot Backend Developer owns implementation. Software Architect handles significant architecture decisions.
-
-Do not independently introduce Redis, Kafka, microservices, or new infrastructure.
-
-Obtain user approval before major architectural changes or new infrastructure dependencies.
+- Never claim that tests or builds passed without executing them.
+- Do not independently introduce Redis, Kafka, microservices, or new infrastructure.
+- Obtain user approval before major architectural changes or new infrastructure dependencies.

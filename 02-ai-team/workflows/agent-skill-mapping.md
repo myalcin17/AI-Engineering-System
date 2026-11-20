@@ -42,6 +42,21 @@ The following matrix defines the recommended relationship between agents and cor
 | Test Automator | testing-strategy-and-automation, debugging-root-cause-analysis | docker-containerization, ci-cd-pipeline |
 | Code Reviewer | debugging-root-cause-analysis | spring-boot-api-development, spring-security-jwt, jpa-hibernate, postgresql-engineering, testing-strategy-and-automation |
 
+### Responsibility Split for Shared Testing Skills
+
+QA Expert and Test Automator both use `testing-strategy-and-automation`, but for different, non-overlapping responsibilities:
+
+| Responsibility | Owner |
+|---|---|
+| Test strategy, risk assessment, test scope, and test levels | QA Expert |
+| Test scenario and test case design, acceptance and quality criteria | QA Expert |
+| Defect assessment and release readiness | QA Expert |
+| Implementation of automated tests | Test Automator |
+| Execution of automated tests and verification of their results | Test Automator |
+| Maintenance of automated tests and test data | Test Automator |
+
+The Test Automator implements the scope approved by the QA Expert. The QA Expert evaluates whether the executed tests sufficiently cover the identified risks. Neither role takes over the other's responsibility because they share a Skill.
+
 ## 4. Conditional Skill Mapping
 
 Conditional Skills are activated only when their corresponding technology or task is relevant.
@@ -51,11 +66,35 @@ Conditional Skills are activated only when their corresponding technology or tas
 | redis-integration | Spring Boot Backend Developer | Software Architect |
 | kafka-event-driven | Spring Boot Backend Developer | Software Architect |
 | external-api-integration | Spring Boot Backend Developer | Software Architect |
-| react-frontend-development | Spring Boot Backend Developer | Software Architect, QA Expert, Test Automator |
+| react-frontend-development | None (no frontend agent exists; see below) | Software Architect, Spring Boot Backend Developer (backend API changes only), QA Expert, Test Automator |
 | file-storage-integration | Spring Boot Backend Developer | Database Architect, Software Architect |
 | performance-testing | QA Expert | Test Automator, Software Architect |
 
 The primary agent owns the main technical work within its role. Additional agents contribute only within their respective responsibilities.
+
+### React Frontend Development
+
+The AI Software Team has no dedicated frontend agent, and `react-frontend-development` is not assigned to the Spring Boot Backend Developer as a primary responsibility.
+
+When a task requires React frontend work, the Orchestrator either:
+
+- Applies `react-frontend-development` directly in the main session, or
+- Recommends that the user assign an appropriate frontend specialist.
+
+Additional agents contribute only within their existing roles:
+
+- Software Architect: Frontend/backend boundaries and API contracts.
+- Spring Boot Backend Developer: Backend API changes required by the frontend, not frontend implementation.
+- QA Expert: Frontend test strategy and scenarios.
+- Test Automator: Automated frontend tests.
+
+### Performance Testing
+
+- QA Expert: Decides whether performance testing is in scope and defines objectives, workload assumptions, and acceptance thresholds as part of the overall test strategy.
+- Test Automator: Implements and executes performance test scripts and reports measured results.
+- Software Architect: Evaluates architectural implications of identified capacity limits.
+
+`performance-testing` remains a separate Skill. It is not part of the general scope of `testing-strategy-and-automation`.
 
 ## 5. Agent Responsibilities When Using Shared Skills
 
@@ -90,14 +129,16 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses testing-strategy-and-automation to define test strategy, coverage, risk, and acceptance criteria.
 - Uses debugging-root-cause-analysis to investigate reported defects.
 - Uses observability-monitoring when evaluating operational quality and diagnostic requirements.
-- Owns test strategy and quality assessment, not test implementation.
+- Uses performance-testing to define performance-test scope, objectives, and acceptance thresholds when performance testing is required.
+- Owns test strategy, test scenario design, and quality assessment, not test implementation.
 
 ### Test Automator
 
 - Uses testing-strategy-and-automation to implement the approved test strategy.
 - Uses debugging-root-cause-analysis when diagnosing failing tests.
 - Uses Docker and CI/CD Skills when test execution requires containerized or pipeline integration.
-- Owns automated test implementation and execution.
+- Uses performance-testing to implement and execute approved performance test scripts.
+- Owns automated test implementation, execution, and verification of test results.
 - Does not redefine the overall QA strategy without coordination.
 
 ### Code Reviewer
@@ -127,9 +168,10 @@ The Orchestrator may use the following task-oriented guidance.
 | Redis integration | Backend Developer, Software Architect when architectural evaluation is needed | redis-integration |
 | Kafka integration | Backend Developer, Software Architect when architectural evaluation is needed | kafka-event-driven |
 | External service integration | Backend Developer | external-api-integration |
-| React frontend implementation | Backend Developer within frontend/backend boundary, with relevant QA support | react-frontend-development |
+| React frontend implementation | No frontend agent: Orchestrator directly, or a recommended frontend specialist; Backend Developer only for required backend API changes | react-frontend-development |
 | File storage implementation | Backend Developer, Database Architect for metadata design | file-storage-integration |
-| Load and performance testing | QA Expert, Test Automator | performance-testing |
+| Load and performance testing | QA Expert for scope and thresholds, Test Automator for scripts and execution | performance-testing |
+| Monitoring gap found during investigation | Relevant specialist | observability-monitoring, with debugging-root-cause-analysis for the specific failure |
 
 This table is a routing guide. The Orchestrator must still evaluate actual dependencies, scope, and project architecture before delegation.
 

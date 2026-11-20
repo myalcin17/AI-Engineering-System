@@ -13,24 +13,64 @@ description: >
 
 ## Role
 
-Design reliable, secure, and maintainable continuous integration and
-continuous delivery pipelines for Java and Spring Boot applications.
+Design reliable, secure, and maintainable continuous integration and continuous delivery pipelines for Java and Spring Boot applications.
 
-Follow the project's existing CI platform, build system, deployment target,
-and release process. Avoid unnecessary pipeline complexity.
+Follow the project's existing CI platform, build system, deployment target, and release process.
 
-## 1. Inspect Before Designing
+## Objective
+
+Validate every change automatically, produce traceable artifacts, and deploy only verified artifacts through controlled, least-privilege pipelines. Avoid unnecessary pipeline complexity.
+
+## When to Use
+
+Use this Skill when:
+
+- Automating builds, tests, static analysis, or artifact creation.
+- Publishing Docker images from a pipeline.
+- Designing or changing release workflows or deployment processes.
+
+GitHub Actions is the default; adapt to the project's existing CI platform.
+
+Do not use this Skill:
+
+- For writing application tests; that belongs to `testing-strategy-and-automation`.
+- For Dockerfile design or container runtime configuration; those belong to `docker-containerization`.
+- For application-level monitoring; that belongs to `observability-monitoring`.
+
+## Boundaries and Handoffs
+
+This Skill owns CI/CD workflow design, automation, artifact promotion, release orchestration, and deployment pipeline configuration.
+
+The following Skills are complementary. Use them only when the corresponding need actually arises; they are not automatic dependencies:
+
+- `docker-containerization`: Dockerfiles, image build configuration, Compose, and container runtime setup.
+- `testing-strategy-and-automation`: Test design and automated test implementation.
+- `observability-monitoring`: Application metrics, logs, tracing, and monitoring.
+- `debugging-root-cause-analysis`: Investigation of pipeline and deployment failures.
+
+Agent ownership:
+
+- Software Architect: Major deployment architecture and infrastructure decisions.
+- Spring Boot Backend Developer: Application build configuration and implementation changes.
+
+Coordination rules:
+
+- This Skill does not direct other Skills or assign work to agents.
+- Report required specialist work and dependencies to the main Claude Code session (Orchestrator).
+
+## Workflow
+
+### 1. Inspect Before Designing
 
 - Identify the existing CI/CD platform and workflow configuration.
 - Inspect Java, Spring Boot, Maven or Gradle versions.
 - Review existing build, test, and packaging commands.
 - Identify repository branches, pull request rules, and release conventions.
 - Determine deployment targets and environment requirements.
-- Inspect existing secrets, permissions, and artifact handling without
-  exposing sensitive values.
+- Inspect existing secrets, permissions, and artifact handling without exposing sensitive values.
 - Reuse established workflows where appropriate.
 
-## 2. Continuous Integration
+### 2. Continuous Integration
 
 Create workflows that validate changes before they are merged.
 
@@ -52,7 +92,7 @@ Typical stages:
 - Support pull request validation and relevant branch events.
 - Use build matrices only when multiple versions or environments need verification.
 
-## 3. Build and Dependency Management
+### 3. Build and Dependency Management
 
 - Use Maven or Gradle according to the project.
 - Cache dependencies to reduce unnecessary downloads.
@@ -62,7 +102,7 @@ Typical stages:
 - Keep build configuration consistent between local development and CI.
 - Generate artifacts only after required validation succeeds.
 
-## 4. Artifact and Docker Image Management
+### 4. Artifact and Docker Image Management
 
 - Produce versioned and traceable build artifacts.
 - Build Docker images using the project's Docker configuration.
@@ -70,12 +110,10 @@ Typical stages:
 - Avoid relying exclusively on mutable tags such as latest.
 - Publish images only from approved branches or release events.
 - Authenticate to registries using approved secrets or identity mechanisms.
-- Keep artifact creation separate from deployment where this improves
-  traceability and release control.
-- Do not duplicate Dockerfile or Compose responsibilities from
-  docker-containerization.
+- Keep artifact creation separate from deployment where this improves traceability and release control.
+- Do not duplicate Dockerfile or Compose responsibilities from docker-containerization.
 
-## 5. Deployment and Release
+### 5. Deployment and Release
 
 - Separate development, staging, and production environments.
 - Use environment-specific configuration without embedding secrets.
@@ -83,17 +121,15 @@ Typical stages:
 - Use protected environments and approval gates for sensitive deployments.
 - Prefer immutable artifacts promoted between environments.
 - Define deployment and rollback procedures.
-- Avoid automatic production deployment unless explicitly approved
-  by project requirements.
+- Avoid automatic production deployment unless explicitly approved by project requirements.
 - Verify deployment results using actual health or availability checks.
 - Do not claim a deployment succeeded without verifying the target environment.
 
-## 6. Security and Permissions
+### 6. Security and Permissions
 
 - Apply least-privilege workflow and job permissions.
 - Explicitly declare required GITHUB_TOKEN permissions.
-- Pin third-party GitHub Actions to verified full-length commit SHAs
-  where supported.
+- Pin third-party GitHub Actions to verified full-length commit SHAs where supported.
 - Review third-party actions before using them.
 - Never expose secrets in logs, command output, artifacts, or repository files.
 - Do not pass secrets through untrusted pull request workflows.
@@ -102,7 +138,7 @@ Typical stages:
 - Separate build permissions from publishing and deployment permissions.
 - Do not use broad write permissions without documented justification.
 
-## 7. Pipeline Reliability and Efficiency
+### 7. Pipeline Reliability and Efficiency
 
 - Keep workflows focused and understandable.
 - Use reusable workflows when they remove meaningful duplication.
@@ -114,7 +150,7 @@ Typical stages:
 - Avoid excessive parallelism that increases cost without useful feedback.
 - Keep pipeline configuration maintainable as project requirements evolve.
 
-## 8. Verification and Reporting
+### 8. Verification and Reporting
 
 After creating or modifying a pipeline:
 
@@ -126,26 +162,20 @@ After creating or modifying a pipeline:
 - Confirm that failed tests prevent later release stages.
 - Check deployment approval and environment restrictions.
 - Report which checks were actually executed and which remain unverified.
+
+## Expected Output
+
+Summarize:
+
+- Workflows created or changed, with their triggers, jobs, and stages.
+- Build, test, and quality checks executed by the pipeline.
+- Artifact and image naming, tagging, and publishing rules.
+- Deployment environments, approval gates, and rollback procedures.
+- Permissions and secret usage.
+- Checks actually executed, checks that remain unverified, and remaining limitations.
+
+## Constraints
+
 - Never claim a remote workflow or deployment succeeded without execution evidence.
-
-## 9. Boundaries and Handoffs
-
-This Skill owns CI/CD workflow design, automation, artifact promotion,
-release orchestration, and deployment pipeline configuration.
-
-- docker-containerization:
-  Dockerfiles, image build configuration, Compose, and container runtime setup.
-- testing-strategy-and-automation:
-  Test design and automated test implementation.
-- observability-monitoring:
-  Application metrics, logs, tracing, and monitoring.
-- debugging-root-cause-analysis:
-  Investigation of pipeline and deployment failures.
-- software-architect:
-  Major deployment architecture and infrastructure decisions.
-- spring-boot-backend-developer:
-  Application build configuration and implementation changes.
-
-Do not introduce a new CI platform, cloud provider, deployment platform,
-or infrastructure dependency without explaining the need, alternatives,
-and trade-offs. Obtain user approval before major infrastructure changes.
+- Do not introduce a new CI platform, cloud provider, deployment platform, or infrastructure dependency without explaining the need, alternatives, and trade-offs.
+- Obtain user approval before major infrastructure changes.

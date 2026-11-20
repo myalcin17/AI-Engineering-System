@@ -1,6 +1,11 @@
 ---
 name: feature-design
-description: Designs new software features and significant changes by analyzing requirements, existing project architecture, dependencies, acceptance criteria, and implementation tasks. Use when planning a feature before implementation or evaluating a major change; not for directly coding or fixing isolated bugs.
+description: >
+  Designs new software features and significant changes by analyzing
+  requirements, existing project architecture, dependencies, acceptance
+  criteria, and implementation tasks. Use when planning a feature before
+  implementation or evaluating a major change; not for directly coding or
+  fixing isolated bugs.
 ---
 
 # Feature Design
@@ -9,9 +14,50 @@ description: Designs new software features and significant changes by analyzing 
 
 Prepare implementation-ready feature designs for existing or new software projects.
 
+Do not implement the feature. Hand implementation planning and specialist requirements to the main Claude Code session (Orchestrator).
+
+## Objective
+
 Focus on understanding requirements, identifying affected components, evaluating design choices, and producing actionable implementation plans.
 
-Do not implement the feature. Hand implementation planning and specialist requirements to the main Claude session.
+## When to Use
+
+Use this Skill when:
+
+- Planning a new feature before implementation.
+- Evaluating a significant or major change to an existing system.
+
+Do not use this Skill:
+
+- For directly coding a feature.
+- For fixing isolated bugs; that belongs to `debugging-root-cause-analysis`.
+
+## Boundaries and Handoffs
+
+This Skill owns feature analysis and design preparation, not implementation.
+
+Identify when specialist input is required:
+
+- Software Architect: overall architecture, module boundaries, and major architectural decisions.
+- Database Architect: detailed database schema, relationships, constraints, indexes, and migration design.
+
+Report these specialist requirements to the main Claude Code session (Orchestrator). The main session coordinates and assigns specialist work according to the team coordination workflow.
+
+The main session coordinates the appropriate specialists:
+
+- Software Architect: architecture decisions.
+- Database Architect: database design and migrations.
+- Spring Boot Backend Developer: backend implementation.
+- QA Expert: test strategy and quality criteria.
+- Test Automator: test implementation.
+- Code Reviewer: independent code review.
+
+Use other Skills only when their specific technical procedures are needed. They are complementary, not automatic dependencies.
+
+Coordination rules:
+
+- This Skill does not direct other Skills or assign work to agents.
+- Leave final task assignment and execution ordering to the main Claude Code session (Orchestrator).
 
 ## Workflow
 
@@ -58,20 +104,11 @@ Evaluate relevant concerns:
 - Testing requirements.
 - Performance and scalability when relevant.
 
-Identify when specialist input is required:
-
-- Software Architect: overall architecture, module boundaries, and major architectural decisions.
-- Database Architect: detailed database schema, relationships, constraints, indexes, and migration design.
-
-Report these specialist requirements to the main Claude session. The main session coordinates and assigns specialist work according to the team coordination workflow.
-
-Do not make decisions outside the scope of this Skill's ownership or present unresolved specialist decisions as finalized.
-
-Do not introduce Redis, Kafka, microservices, or other infrastructure without a justified requirement.
+Report specialist requirements as described in Boundaries and Handoffs.
 
 Present alternatives only when a meaningful technical decision exists. Explain trade-offs and identify the recommended approach.
 
-Flag major architectural changes and new infrastructure dependencies for user approval through the main Claude session.
+Flag major architectural changes and new infrastructure dependencies for user approval through the main Claude Code session (Orchestrator).
 
 ### 4. Prepare the Feature Design
 
@@ -107,7 +144,7 @@ Keep tasks small enough to implement and verify independently.
 
 Do not prescribe exact file paths before inspecting the project.
 
-Identify blocking dependencies and tasks that can be performed in parallel. Leave final task assignment and execution ordering to the main Claude session.
+Identify blocking dependencies and tasks that can be performed in parallel. Leave final task assignment and execution ordering to the main Claude Code session (Orchestrator).
 
 ### 6. Save and Validate
 
@@ -128,7 +165,9 @@ Before handoff, verify:
 
 ### 7. Handoff
 
-Provide the completed design and implementation task list to the main Claude session.
+Provide the completed design and implementation task list to the main Claude Code session (Orchestrator), as described in Expected Output.
+
+## Expected Output
 
 Include:
 
@@ -140,25 +179,13 @@ Include:
 - Unresolved decisions and risks.
 - Acceptance criteria and testing requirements.
 
-The main session coordinates the appropriate specialists:
+## Constraints
 
-- Software Architect: architecture decisions.
-- Database Architect: database design and migrations.
-- Spring Boot Backend Developer: backend implementation.
-- QA Expert: test strategy and quality criteria.
-- Test Automator: test implementation.
-- Code Reviewer: independent code review.
-
-Use other Skills only when their specific technical procedures are needed.
-
-Do not duplicate specialist responsibilities or begin implementation as part of this Skill. Completion of the design does not automatically authorize implementation. The main Claude session must follow the user's authorization and the team coordination workflow before proceeding.
-
-## Boundaries
-
-- This Skill owns feature analysis and design preparation, not implementation.
 - Do not replace project requirements with assumptions.
 - Do not ask unnecessary questions when the answer is available in the repository.
 - Do not force every feature through every design section.
 - Do not create unnecessary abstractions or infrastructure.
-- Do not make specialist decisions outside this Skill's ownership.
+- Do not introduce Redis, Kafka, microservices, or other infrastructure without a justified requirement.
+- Do not make specialist decisions or other decisions outside this Skill's ownership, and do not present unresolved specialist decisions as finalized.
 - Do not mark a design as approved without user confirmation.
+- Do not duplicate specialist responsibilities or begin implementation as part of this Skill. Completion of the design does not automatically authorize implementation. The main Claude Code session (Orchestrator) must follow the user's authorization and the team coordination workflow before proceeding.
