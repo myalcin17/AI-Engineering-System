@@ -1,4 +1,3 @@
-
 ---
 name: external-api-integration
 description: Integrate Java and Spring Boot applications with external REST APIs, payment providers, third-party services, and webhooks. Use when consuming external HTTP services or implementing secure webhook communication.

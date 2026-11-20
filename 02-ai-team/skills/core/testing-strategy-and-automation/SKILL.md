@@ -1,4 +1,3 @@
-
 ---
 name: testing-strategy-and-automation
 description: >

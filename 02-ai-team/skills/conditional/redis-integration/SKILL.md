@@ -1,4 +1,3 @@
-
 ---
 name: redis-integration
 description: Integrate Redis into Java and Spring Boot applications for caching, key-value operations, distributed coordination, or distributed locks. Use only when Redis is explicitly required by the project or a justified technical need.

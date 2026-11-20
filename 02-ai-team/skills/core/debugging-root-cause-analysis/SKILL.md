@@ -1,4 +1,3 @@
-
 ---
 name: debugging-root-cause-analysis
 description: >

@@ -1,4 +1,3 @@
-
 ---
 name: spring-security-jwt
 description: >

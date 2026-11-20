@@ -1,4 +1,3 @@
-
 ---
 name: performance-testing
 description: Design and execute performance, load, stress, spike, soak, and capacity tests for Java and Spring Boot applications. Use when measuring API performance, validating scalability, establishing performance baselines, or investigating capacity limits.

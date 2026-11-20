@@ -1,4 +1,3 @@
-
 ---
 name: observability-monitoring
 description: Design and implement application observability for Java and Spring Boot systems using structured logging, metrics, health checks, and distributed tracing. Use when adding or improving runtime monitoring, telemetry, health endpoints, or operational visibility.

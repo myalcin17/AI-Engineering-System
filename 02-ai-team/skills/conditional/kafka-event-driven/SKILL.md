@@ -1,4 +1,3 @@
-
 ---
 name: kafka-event-driven
 description: Design and implement event-driven messaging with Apache Kafka and Spring for Apache Kafka in Java applications. Use when asynchronous communication, event streaming, durable message processing, or event-driven integration is explicitly required.

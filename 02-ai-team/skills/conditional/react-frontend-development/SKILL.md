@@ -1,4 +1,3 @@
-
 ---
 name: react-frontend-development
 description: Build and maintain React frontend applications with JavaScript or TypeScript, component architecture, routing, forms, API integration, and state management. Use when developing or modifying a React-based frontend.

@@ -1,4 +1,3 @@
-
 ---
 name: jpa-hibernate
 description: >

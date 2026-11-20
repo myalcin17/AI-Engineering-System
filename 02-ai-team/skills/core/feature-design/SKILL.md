@@ -1,4 +1,3 @@
-
 ---
 name: feature-design
 description: Designs new software features and significant changes by analyzing requirements, existing project architecture, dependencies, acceptance criteria, and implementation tasks. Use when planning a feature before implementation or evaluating a major change; not for directly coding or fixing isolated bugs.

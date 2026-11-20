@@ -1,4 +1,3 @@
-
 ---
 name: file-storage-integration
 description: Implement secure file upload, download, storage, and access management in Java and Spring Boot applications. Use when handling user files, documents, images, local storage, S3, or S3-compatible object storage.
