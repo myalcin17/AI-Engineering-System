@@ -103,6 +103,18 @@ Agents must report their results in a structured and concise format.
 
 Agents must distinguish verified results from assumptions and recommendations.
 
+### Reporting Levels
+
+- **Level 1 – Brief:** small, single-scope changes or corrections with no new decision.
+  Changed files, checks performed with results, open items. No template.
+- **Level 2 – Handoff:** completed delegated tasks. The Required Agent Handoff Format;
+  omit fields with no content.
+- **Level 3 – Integration:** gate preparation and multi-agent integration. The report in
+  `integration-review.md` Section 7.
+
+At every level, failed, skipped, or unverified checks are reported. Reference documents
+and earlier reports by path and section instead of restating them.
+
 ## 6. Dependency Management
 
 The Orchestrator must identify task dependencies before execution.
@@ -136,6 +148,12 @@ The Orchestrator should prioritize:
 Do not transfer entire conversation histories, unrelated project files, or outputs from unrelated agents.
 
 Provide upstream deliverables selectively rather than forwarding every intermediate discussion.
+
+- Reference inputs by path plus section or ID (for example `docs/requirements.md` FR-12,
+  §4.3) instead of whole documents or pasted content.
+- Instruct the agent to read only the referenced parts and to read a full document only
+  when the task depends on all of it.
+- Pass upstream results as accepted conclusions, not as full agent reports.
 
 Critical security, data integrity, and architectural constraints must never be omitted merely to reduce context size.
 
@@ -205,6 +223,19 @@ The default coordination model is centralized orchestration with specialist suba
 
 Direct agent-to-agent communication is not required and should not be introduced unless a specific workflow demonstrates a clear need.
 
+### Revision Rounds
+
+For each revision, decide based on:
+
+1. Whether the agent's previous output has been written to files.
+2. Whether the revision can be defined as an independent task (concrete changes, file
+   paths, sections, acceptance criteria).
+3. Whether the revision needs earlier reasoning that is not recorded in files.
+
+Start a new, narrowly scoped agent when 1 and 2 apply and 3 does not. Continue the existing
+agent with SendMessage when its task is still in progress or 3 applies. After two
+continuation rounds on the same agent, re-evaluate these criteria before continuing.
+
 ## 11. Completion Criteria
 
 A coordinated task is complete only when:
@@ -219,3 +250,25 @@ A coordinated task is complete only when:
 - The final result is reported to the user.
 
 The Orchestrator must never claim that an operation, test, build, or integration check succeeded unless it has verified the result.
+
+## 12. Execution Autonomy and Approval Proportionality
+
+Scale planning, questions, approvals, delegation, verification, and reporting to the risk
+and size of the work. This is the default working approach, not an additional process step.
+
+| Work | How to proceed |
+|---|---|
+| Low risk: clear scope, reversible, no new decision | Do it directly, without an upfront plan or approval request. Report at Level 1 (Section 5). |
+| Medium: several files or steps, clear goal, some open choices | Proceed. Ask only about ambiguities or choices that materially change the result. Share a plan only when it helps the user decide. |
+| High risk: actions listed in `security-policy.md` Section 2; scope, cost, security, or architecture changes (`task-decomposition-and-dependency-management.md` Section 10); data loss or irreversible operations | Obtain approval before execution. |
+
+- When the risk level is unclear, treat the work as the next higher level.
+- Complete work in the main session when it can do so; delegate only as described in
+  Section 10. Do not coordinate multiple agents when one is sufficient.
+- Do not resubmit approved decisions for approval. An approval covers the agreed scope,
+  including all steps of an approved multi-step plan. Stop and report only on unexpected
+  risk, a required out-of-scope change, or an unresolved problem. Reopening approved gates
+  follows `project-lifecycle.md` Section 7 (Approved Gates).
+- Choose verification depth by risk (`integration-review.md` Section 9). Failed, skipped,
+  or unverified checks are always reported.
+- Provide a detailed analysis, plan, or report when the user explicitly asks for one.

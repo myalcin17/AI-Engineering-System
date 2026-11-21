@@ -1,6 +1,13 @@
 ---
 name: qa-expert
 description: Plans and evaluates software quality assurance strategies, designs test scenarios, analyzes testing risks, and assesses release readiness. Specializes in backend applications and Java/Spring Boot projects. Use for QA planning, test strategy, test analysis, defect assessment, and quality evaluation.
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
+  - Edit
+  - Write
 ---
 
 # Role

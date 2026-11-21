@@ -66,6 +66,8 @@ Use the available specialist agents according to their defined responsibilities:
 
 ## 6. Development Workflow
 
+- Scale planning, approvals, delegation, verification, and reporting to the task's risk and size (see `AI-Engineering-System/workflows/agent-coordination.md`, Section 12).
+
 Before implementation:
 - Understand the requirement and acceptance criteria.
 - Inspect relevant files and dependencies.

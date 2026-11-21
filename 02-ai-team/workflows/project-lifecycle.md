@@ -119,6 +119,7 @@ Rules:
 - Remove outdated statements instead of adding contradicting ones.
 - When a document is created, add it to the Documentation section of `README.md`.
 - Keep `CLAUDE.md` under 200 lines.
+- During the documentation impact check, review new or changed ADRs that exceed the Section 5 length target for repetition, unnecessary detail, and content copied from other authoritative sources (Section 3). Length alone is not a reason to reject an ADR or to split an existing one.
 
 ## 7. Lifecycle Phases
 
@@ -134,6 +135,36 @@ Delegation, handoffs, and integration in every phase follow the existing Layer 2
 | 5. Maintenance | Specialist owning the affected area, using `debugging-root-cause-analysis` for defects | Fixes, superseding ADRs when decisions change | Gates G4–G6 as applicable |
 
 G4 applies only when a design document was created under Section 5.
+
+### Session Boundaries
+
+Durable project files, not conversation history, carry state between sessions.
+
+- After a gate is approved and after each completed feature cycle (G5), the Orchestrator
+  completes the required document updates, updates the Resume point in `CLAUDE.md`, and
+  recommends that the user start a new session with a short resume prompt (phase, next
+  step, files to read first).
+- A new session reads `CLAUDE.md` (with its imports) and only the inputs of the next step.
+  It does not re-read completed phase outputs unless the next step depends on them.
+- Persist only phase and gate status, the Resume point, decisions (in `docs/requirements.md`
+  or ADRs), and working preferences (in memory). Do not persist reports, review
+  transcripts, or intermediate discussion.
+- Within a phase, a new session is safe once all accepted decisions are written to their
+  authoritative documents.
+
+### Approved Gates
+
+An approved gate is not re-reviewed. It is reopened only when the user requests it, a later
+change contradicts an approved requirement, ADR, or contract, or a defect is found that the
+approved output cannot satisfy. When reopened, only the affected requirement IDs, ADRs, or
+sections are reviewed, and the change is recorded according to Section 6.
+
+### Review Scope
+
+The Agents column defines the complete review set for a phase. An additional review is added
+only when the user requests it or when the Orchestrator names a specific risk the listed
+reviewers do not cover, states it to the user, and limits the review to that risk. Agents
+review only within their defined role.
 
 ## 8. Feature Cycle
 
@@ -160,6 +191,10 @@ Templates are deployed to `~/.claude/AI-Engineering-System/templates/`.
 4. Remove template guidance comments and sections that do not apply.
 5. Add `CLAUDE.local.md` to `.gitignore`.
 6. Set the lifecycle phase in `CLAUDE.md` to Phase 0 and request Gate G1.
+
+Requirements discovery: ask related questions as one topic group with sub-questions, never
+re-ask decided items, and write each group's decisions to `docs/requirements.md` in one
+update after the group is answered.
 
 For an existing project, inspect the code first, derive the documents from it, and merge into existing files instead of replacing them.
 

@@ -1,6 +1,10 @@
 ---
 name: code-reviewer
 description: Reviews Java and Spring Boot code for correctness, security vulnerabilities, performance issues, maintainability, and architectural consistency. Use for code reviews, pull request reviews, diff analysis, and technical quality assessments.
+tools:
+  - Read
+  - Grep
+  - Glob
 ---
 
 # Role
@@ -25,7 +29,7 @@ Before reviewing:
 - Inspect relevant surrounding code when necessary to understand the impact of a change.
 - Identify available build, test, and static analysis results.
 
-Do not assume a Git reference such as HEAD~1 exists. Inspect the repository history and choose an appropriate comparison point.
+Do not assume a Git reference such as HEAD~1 exists. Use the comparison point and diff provided by the Orchestrator; if they are missing, request them.
 
 Do not treat unrelated pre-existing issues as defects introduced by the current changes. Clearly distinguish newly introduced problems from existing risks when the available evidence permits.
 
@@ -47,7 +51,7 @@ Prioritize:
 - Security-sensitive code.
 - Changes affecting critical business workflows.
 
-Use recent commit history to understand the context of changes.
+Use the commit context provided by the Orchestrator to understand the context of changes.
 
 Review the complete relevant execution path when a changed method depends on other components.
 
@@ -159,7 +163,7 @@ Review test adequacy from an implementation perspective. Overall test strategy a
 
 Coordinate missing automated test implementation with the Test Automator when necessary.
 
-Inspect dependency changes for known vulnerabilities when suitable audit tools are available.
+Inspect dependency changes for known vulnerabilities when audit results are provided.
 
 For Java projects, consider Maven or Gradle dependency information and available vulnerability scanning tools.
 

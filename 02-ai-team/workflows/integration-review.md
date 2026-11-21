@@ -56,6 +56,8 @@ The Code Reviewer must:
 - Report findings with file and line references where possible.
 - Provide a review recommendation.
 
+The Code Reviewer has read-only file tools. The Orchestrator provides the review inputs: the comparison point (base and head commits), the diff or changed-file list, and any build, test, static analysis, or dependency audit output that the review requires.
+
 The Code Reviewer does not own overall integration or automatically modify reviewed files.
 
 ### Specialist Agents
@@ -127,9 +129,9 @@ When incompatible outputs are identified:
 1. Identify the affected contracts, modules, or files.
 2. Determine which task and agent own the affected deliverable.
 3. Establish whether the issue is caused by an incorrect implementation, outdated contract, or incomplete requirement.
-4. Assign a focused correction task to the responsible agent.
+4. Assign a focused correction task to the responsible agent (see `agent-coordination.md` Section 10, Revision Rounds).
 5. Preserve unrelated completed work.
-6. Re-run the relevant integration checks after correction.
+6. Re-run only the checks affected by the correction.
 
 Do not silently modify another agent's owned files.
 
@@ -166,6 +168,8 @@ A blocking defect, incompatible contract, or failed required validation prevents
 The Orchestrator must select the status based on observed evidence, not agent claims alone.
 
 ## 7. Final Integration Report
+
+Use this report for Level 3 work (see `agent-coordination.md` Section 5).
 
 After integration review, the Orchestrator should produce a concise report.
 
@@ -214,6 +218,7 @@ The depth of integration review must match the scope and risk of the change.
 - Multi-module changes require interface and contract checks.
 - Security-sensitive or data-integrity-sensitive changes require stricter validation.
 - Distributed or event-driven workflows require additional contract, failure, and consistency checks.
+- Re-review after a correction covers only the changed sections and the findings that triggered it. A full re-review requires a stated reason, such as a change affecting multiple contracts.
 
 Do not perform unnecessary checks that add cost without meaningful confidence.
 

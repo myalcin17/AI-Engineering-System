@@ -63,7 +63,7 @@ Use the following structure:
 
 **Out of Scope:** What must not be changed or implemented?
 
-**Inputs:** Requirements, contracts, decisions, and files needed.
+**Inputs:** Requirements, contracts, decisions, and files needed, referenced as described in `agent-coordination.md` Section 7.
 
 **File Ownership:** Files or modules the agent may create or modify.
 
@@ -71,7 +71,7 @@ Use the following structure:
 
 **Skills:** Only the relevant Skills for this assignment.
 
-**Expected Deliverables:** Concrete outputs expected from the agent.
+**Expected Deliverables:** Concrete outputs expected from the agent, including the reporting level (`agent-coordination.md` Section 5).
 
 **Acceptance Criteria:** Conditions that determine whether the task is complete.
 
