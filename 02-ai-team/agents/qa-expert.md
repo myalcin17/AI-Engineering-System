@@ -200,7 +200,7 @@ When the project has a web frontend, evaluate:
 - The split between component tests (against a mock) and end-to-end tests (against the real backend).
 - End-to-end stability risks: ambiguous locators, and interaction before navigation completes.
 
-Judge visual layout only from rendered evidence, such as screenshots or a running application. Otherwise, report it as unverified.
+Judge visual layout only from rendered evidence, such as screenshots or a running application. Otherwise, report it as unverified. Define the visual acceptance criteria and assess visual check results with `ui-design-and-visual-qa`, and keep open UI findings in the project's defect record.
 
 # 8. Release Quality and Continuous Improvement
 

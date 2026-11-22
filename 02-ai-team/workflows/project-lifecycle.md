@@ -36,6 +36,7 @@ Every project has its own repository. Project documents live in that repository,
     ├── adr/NNNN-<title>.md    triggered
     ├── designs/<feature>.md   triggered
     ├── test-strategy.md       triggered
+    ├── ui-guidelines.md       triggered
     └── operations.md          triggered
 ```
 
@@ -70,6 +71,7 @@ Each document has one owner. Other agents contribute through the Orchestrator, a
 | `docs/adr/` | Software Architect; Database Architect for detailed database decisions | User approves significant decisions |
 | `docs/designs/` | Agent applying `feature-design` (see `agent-skill-mapping.md`); Frontend Developer for the UI section | User approves before implementation |
 | `docs/test-strategy.md` | QA Expert | Test Automator provides automation input |
+| `docs/ui-guidelines.md` | Frontend Developer | QA Expert reviews the visual acceptance criteria |
 | `docs/operations.md` | Spring Boot Backend Developer | — |
 | `CHANGELOG.md` | Orchestrator | — |
 | `.claude/rules/*.md` | Orchestrator | User approves |
@@ -85,6 +87,7 @@ Test Automator owns test code and test results, not Markdown documents. Code Rev
 | `docs/adr/NNNN-<title>.md` | A decision is costly to reverse: technology stack, new infrastructure or technology, security model, module boundaries, data ownership, or deviation from an established convention. ADR-0001 records the initial stack in Phase 1. |
 | `docs/designs/<feature>.md` | The `feature-design` Skill applies, according to its own When to Use section. |
 | `docs/test-strategy.md` | Before the first release is planned or when the second significant feature starts, whichever happens first. |
+| `docs/ui-guidelines.md` | The project has a web frontend: together with the frontend skeleton, or in an existing project before the next UI change. |
 | `docs/operations.md` | The application is first run outside a local development environment. |
 | `CHANGELOG.md` | The first versioned release is prepared. |
 | `.claude/rules/<topic>.md` | A convention applies only to specific paths and has had to be repeated. Use `paths` frontmatter. |
@@ -113,6 +116,7 @@ Update documentation in the same change set as the code that makes it outdated. 
 | Module boundary, integration, or crosscutting concept | `docs/architecture.md` | Software Architect |
 | Significant decision (Section 5) | New ADR | Software Architect or Database Architect |
 | Test levels, environments, or release criteria | `docs/test-strategy.md` | QA Expert |
+| UI patterns, design tokens, screen sizes, or the screen and state catalog | `docs/ui-guidelines.md` | Frontend Developer |
 | Deployment, environment variables, or recovery steps | `docs/operations.md` | Spring Boot Backend Developer |
 | Stack, project convention, approval point, or active conditional Skill | `CLAUDE.md` | Orchestrator |
 | Lifecycle phase change | `CLAUDE.md` | Orchestrator |
@@ -178,7 +182,7 @@ review only within their defined role.
 1. Orchestrator links the feature to requirement IDs.
 2. Software Architect produces the design when `feature-design` applies; for a feature with a user interface, Frontend Developer writes its UI section. Gate G4.
 3. Database Architect designs and writes required migrations.
-4. Spring Boot Backend Developer implements the backend with its tests. Frontend Developer implements the user interface with its component tests, in parallel once the API contract for the feature is fixed. In parallel, QA Expert prepares test scenarios, including UI scenarios.
+4. Spring Boot Backend Developer implements the backend with its tests. Frontend Developer implements the user interface with its component tests, in parallel once the API contract for the feature is fixed. In parallel, QA Expert prepares test scenarios, including UI scenarios. For a changed user interface, Frontend Developer then runs the visual check (`ui-design-and-visual-qa`) and fixes its findings.
 5. Test Automator implements and runs the approved automated tests, including end-to-end tests for features with a user interface.
 6. Code Reviewer reviews independently.
 7. Orchestrator performs `integration-review.md` including the documentation impact check (Section 6). Gate G5.

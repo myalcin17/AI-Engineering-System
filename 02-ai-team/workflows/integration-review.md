@@ -131,6 +131,11 @@ Establish the cause from evidence such as error output, traces, or logs, not fro
 Rerunning a single test is diagnosis, not verification. A check passes only when the full
 suite passes in one run.
 
+For a changed web user interface:
+
+- A visual check report exists for the changed screens at the project's screen sizes, based on screenshots of this change (`ui-design-and-visual-qa`).
+- No high or medium visual finding within the scope is open. Open findings are recorded by the QA Expert.
+
 ### 4.6 Documentation Impact
 
 - Has the documentation impact check in `project-lifecycle.md` (Section 6) been performed?

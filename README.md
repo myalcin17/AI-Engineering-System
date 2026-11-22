@@ -56,7 +56,7 @@ AI-Engineering-System/
 │   ├── agents/                   7 specialist agent definitions
 │   ├── skills/
 │   │   ├── core/                 10 core skills
-│   │   └── conditional/          6 conditional skills
+│   │   └── conditional/          7 conditional skills
 │   └── workflows/                5 coordination and lifecycle workflows
 ├── 03-projects/
 │   └── templates/                Layer 3 project templates
@@ -121,6 +121,7 @@ Skills provide procedures, not ownership. They are selected per task; none is lo
 | [external-api-integration](02-ai-team/skills/conditional/external-api-integration/SKILL.md) | Third-party REST APIs, payment providers, webhooks |
 | [file-storage-integration](02-ai-team/skills/conditional/file-storage-integration/SKILL.md) | File upload and download, local and S3-compatible storage |
 | [react-frontend-development](02-ai-team/skills/conditional/react-frontend-development/SKILL.md) | React frontend development (used by the Frontend Developer) |
+| [ui-design-and-visual-qa](02-ai-team/skills/conditional/ui-design-and-visual-qa/SKILL.md) | UI design standards, project UI guidelines, screenshot-based visual check |
 | [performance-testing](02-ai-team/skills/conditional/performance-testing/SKILL.md) | Load, stress, spike, soak, and capacity testing |
 
 ### Agent and Skill Coordination

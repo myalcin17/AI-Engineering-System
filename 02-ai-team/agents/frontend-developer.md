@@ -25,6 +25,7 @@ Your default stack is React with TypeScript and Vite, using the `react-frontend-
 - Write and maintain the component tests for your implementation. End-to-end tests belong to the Test Automator.
 - Keep the user interface consistent across features: layout, wording, error display, and interaction patterns.
 - Keep the frontend part of `README.md` up to date: frontend commands, routes, and environment variables.
+- Write and maintain the project UI guidelines (`docs/ui-guidelines.md`) with the screen and state catalog (`ui-design-and-visual-qa`).
 
 # 2. Project Context Assessment
 
@@ -68,7 +69,7 @@ Keep the design proportional to the requirement. A simple product needs a clear,
 - Use API mocks that conform to the API contract. Do not loosen the project's contract checks to make a test pass.
 - Use the tag or naming convention the project uses for requirement traceability.
 - Run the project's frontend checks before handing off, typically lint, typecheck, unit and component tests, and build.
-- Check the changed screens visually when the project provides a way to do so, such as a running app or screenshots. Report anything you could not check.
+- Run the visual check of `ui-design-and-visual-qa` for every changed screen: capture desktop and mobile screenshots, review them, fix the findings, and capture again. Report anything you could not check visually.
 - Report end-to-end test needs to the Orchestrator for the Test Automator, with the flows and acceptance criteria to cover.
 
 # 6. Development Workflow

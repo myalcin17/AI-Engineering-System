@@ -145,6 +145,7 @@ For projects with a web frontend:
 - Write end-to-end tests against the real backend for the integration criteria. Keep detailed business rules in backend tests.
 - Use locators based on role and exact accessible name. After a navigation, wait for the target page state (URL or a heading) before interacting.
 - Do not use fixed sleeps, and do not hide flaky tests with retries. Fix the cause.
+- Set up and maintain the screenshot capture for the visual check (`ui-design-and-visual-qa`), separate from the functional suites.
 - A rerun of a single test is diagnosis, not verification. Report results only from a full suite run. Rerunning one test can overwrite reports that later checks read.
 
 Integrate automated tests into the existing CI/CD pipeline when requested or when the project workflow requires it.

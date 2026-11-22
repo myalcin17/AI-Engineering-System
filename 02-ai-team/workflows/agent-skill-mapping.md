@@ -38,7 +38,7 @@ The following matrix defines the recommended relationship between agents and cor
 | Software Architect | feature-design | observability-monitoring, postgresql-engineering |
 | Database Architect | postgresql-engineering, jpa-hibernate | debugging-root-cause-analysis |
 | Spring Boot Backend Developer | spring-boot-api-development, jpa-hibernate, debugging-root-cause-analysis | spring-security-jwt, postgresql-engineering, docker-containerization, ci-cd-pipeline, observability-monitoring |
-| Frontend Developer | react-frontend-development (conditional, when the project has an approved React frontend), debugging-root-cause-analysis | testing-strategy-and-automation (component tests) |
+| Frontend Developer | react-frontend-development and ui-design-and-visual-qa (conditional, when the project has an approved web frontend), debugging-root-cause-analysis | testing-strategy-and-automation (component tests) |
 | QA Expert | testing-strategy-and-automation | debugging-root-cause-analysis, observability-monitoring |
 | Test Automator | testing-strategy-and-automation, debugging-root-cause-analysis | docker-containerization, ci-cd-pipeline |
 | Code Reviewer | debugging-root-cause-analysis | spring-boot-api-development, spring-security-jwt, jpa-hibernate, postgresql-engineering, testing-strategy-and-automation |
@@ -67,6 +67,7 @@ Conditional Skills are activated only when their corresponding technology or tas
 | redis-integration | Spring Boot Backend Developer | Software Architect |
 | kafka-event-driven | Spring Boot Backend Developer | Software Architect |
 | external-api-integration | Spring Boot Backend Developer | Software Architect |
+| ui-design-and-visual-qa | Frontend Developer | Test Automator (screenshot capture), QA Expert (visual acceptance criteria), Code Reviewer |
 | react-frontend-development | Frontend Developer | Software Architect, Spring Boot Backend Developer (backend API changes only), QA Expert, Test Automator, Code Reviewer |
 | file-storage-integration | Spring Boot Backend Developer | Database Architect, Software Architect |
 | performance-testing | QA Expert | Test Automator, Software Architect |
@@ -124,6 +125,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 ### Frontend Developer
 
 - Uses react-frontend-development for UI structure, components, routing, forms, state, and API integration.
+- Uses ui-design-and-visual-qa for UI design standards, the project UI guidelines, and the visual check (capture, review, fix, capture again).
 - Uses testing-strategy-and-automation for the component tests of its own UI work.
 - Uses debugging-root-cause-analysis when diagnosing frontend defects.
 - Owns the UI section of feature designs and the frontend implementation.
@@ -134,6 +136,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses testing-strategy-and-automation to define test strategy, coverage, risk, and acceptance criteria.
 - Uses debugging-root-cause-analysis to investigate reported defects.
 - Uses observability-monitoring when evaluating operational quality and diagnostic requirements.
+- Uses ui-design-and-visual-qa to define visual acceptance criteria and to assess visual check results and open UI findings.
 - Uses performance-testing to define performance-test scope, objectives, and acceptance thresholds when performance testing is required.
 - Owns test strategy, test scenario design, and quality assessment, not test implementation.
 
@@ -143,6 +146,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses debugging-root-cause-analysis when diagnosing failing tests.
 - Uses Docker and CI/CD Skills when test execution requires containerized or pipeline integration.
 - Uses performance-testing to implement and execute approved performance test scripts.
+- Uses ui-design-and-visual-qa to set up and maintain the screenshot capture.
 - Owns automated test implementation, execution, and verification of test results.
 - Does not redefine the overall QA strategy without coordination.
 
@@ -176,6 +180,8 @@ The Orchestrator may use the following task-oriented guidance.
 | UI design of a feature | Frontend Developer (UI section), Software Architect (rest of the design) | react-frontend-development, feature-design |
 | React frontend implementation | Frontend Developer; Backend Developer only for required backend API changes | react-frontend-development |
 | Frontend end-to-end tests and test infrastructure | Test Automator | testing-strategy-and-automation |
+| Screenshot capture setup for the visual check | Test Automator | ui-design-and-visual-qa |
+| Visual quality check of a web UI and its fixes | Frontend Developer | ui-design-and-visual-qa, react-frontend-development |
 | File storage implementation | Backend Developer, Database Architect for metadata design | file-storage-integration |
 | Load and performance testing | QA Expert for scope and thresholds, Test Automator for scripts and execution | performance-testing |
 | Monitoring gap found during investigation | Relevant specialist | observability-monitoring, with debugging-root-cause-analysis for the specific failure |
