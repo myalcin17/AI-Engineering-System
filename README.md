@@ -121,7 +121,7 @@ Skills provide procedures, not ownership. They are selected per task; none is lo
 | [external-api-integration](02-ai-team/skills/conditional/external-api-integration/SKILL.md) | Third-party REST APIs, payment providers, webhooks |
 | [file-storage-integration](02-ai-team/skills/conditional/file-storage-integration/SKILL.md) | File upload and download, local and S3-compatible storage |
 | [react-frontend-development](02-ai-team/skills/conditional/react-frontend-development/SKILL.md) | React frontend development (used by the Frontend Developer) |
-| [ui-design-and-visual-qa](02-ai-team/skills/conditional/ui-design-and-visual-qa/SKILL.md) | UI design standards, project UI guidelines, screenshot-based visual check |
+| [ui-design-and-visual-qa](02-ai-team/skills/conditional/ui-design-and-visual-qa/SKILL.md) | UI/UX design process (brief, direction, design system), measurable quality rubric, screenshot-based visual quality assessment |
 | [performance-testing](02-ai-team/skills/conditional/performance-testing/SKILL.md) | Load, stress, spike, soak, and capacity testing |
 
 ### Agent and Skill Coordination

@@ -1,138 +1,130 @@
 ---
 name: ui-design-and-visual-qa
 description: >
-  UI design standards for simple web applications and a visual quality
-  check: capture desktop and mobile screenshots with Playwright, review them
-  against a checklist, fix the findings, and capture again. Use when a web
-  user interface is designed or changed, when project UI guidelines are
-  created, or when the visual quality of screens must be checked.
+  Professional UI/UX design and measurable visual quality for web
+  applications: design brief, design direction, design system, and screen
+  designs before implementation; Playwright screenshots as evidence; an
+  independent assessment against a scored quality rubric; and a fix loop
+  until the thresholds are met. Use when a web user interface is designed,
+  built, changed, or accepted.
 ---
 
-# UI Design and Visual Quality Check
+# UI Design and Visual Quality
 
 ## Role
 
-Provide the UI design standards and the visual quality procedure for projects with a web user interface.
+Provide the procedure that turns a product's UI quality target into a designed, implemented, and independently verified user interface.
 
-The Frontend Developer applies this Skill to design screens, write the project UI guidelines, and run the visual check. The Test Automator applies it to set up screenshot capture. The QA Expert applies it to define visual acceptance criteria and to assess the results.
+The procedure has two reference files:
+
+- `references/quality-rubric.md`: the measurable definition of professional UI quality, shared by every project. It contains the dimensions, scoring anchors, blockers, and acceptance thresholds.
+- `references/design-system-template.md`: the structure of the project's design system document (`docs/ui-guidelines.md`).
+
+Each project chooses its own visual language. The quality bar is common to all projects.
 
 ## Objective
 
-Deliver interfaces that are simple, consistent, readable, and usable on desktop and mobile. Verify their appearance from rendered evidence (screenshots), not from code alone.
+Every web UI built with this system reaches the quality level of a credible commercial product in its category, on every required viewport and theme. The result is proven by screenshots and a rubric score, not asserted.
 
 ## When to Use
 
 Use this Skill when:
 
-- A screen, route, component, or style of a web frontend is created or changed.
-- A project with a web frontend needs its UI guidelines (`docs/ui-guidelines.md`).
-- A visual quality check is required before an integration review or a release.
+- A project with a web user interface defines its requirements (UI quality target), its architecture (design direction and design system), or its frontend skeleton.
+- A screen, component, or style is created or changed.
+- UI work is assessed for integration or release.
 
 Do not use this Skill:
 
-- To introduce a design system, UI library, or visual regression service without an approved requirement.
+- To add dependencies (UI libraries, fonts, icon packages) without the approval the project requires. Design within the approved stack.
+- To copy a reference product's layout, features, or brand. References calibrate the quality level only.
 - For projects without a user interface.
-- As a replacement for functional tests or accessibility requirements defined by the project.
 
 ## Boundaries and Handoffs
 
-This Skill owns UI design standards, the screen and state catalog, the screenshot procedure, the visual review checklist, and the visual finding format.
+| Step | Owner | Output |
+|---|---|---|
+| UI quality target and references | Orchestrator with the owner (requirements, G1) | UI quality NFR; brief inputs |
+| Design brief, direction, design system, screen designs | Frontend Developer | `docs/ui-guidelines.md` Sections 1–7 |
+| Design review before implementation | QA Expert | Review findings; the design is ready or not ready |
+| Implementation according to the design system | Frontend Developer (`react-frontend-development` or the approved stack) | Code, component tests |
+| Screenshot capture | Test Automator | The capture setup and the evidence set |
+| Visual quality assessment | QA Expert | Rubric report (`quality-rubric.md` Section 6) |
+| Fixes | Frontend Developer | Code changes and a new capture |
+| Independent code review | Code Reviewer | Findings, including design-system adherence |
 
-Complementary Skills, used only when needed:
-
-- `react-frontend-development`: implementing the fixes in a React frontend.
-- `testing-strategy-and-automation`: functional and end-to-end tests; screenshots in this Skill are review evidence, not assertions.
-
-| Responsibility | Owner |
-|---|---|
-| Project UI guidelines, screen and state catalog, design of new screens | Frontend Developer |
-| Screenshot capture setup and its maintenance | Test Automator |
-| Running the capture, reviewing screenshots, fixing findings, capturing again | Frontend Developer |
-| Visual acceptance criteria, release assessment, record of open findings | QA Expert |
-| Independent review of the code changes | Code Reviewer |
+The implementer never approves their own visual quality.
 
 ## Workflow
 
-### 1. UI Design Standards
+### 1. Design Brief
 
-Apply these standards unless the project's approved decisions say otherwise. Keep the design proportional: a simple product needs a clear and consistent interface, not a design system.
+From the requirements' UI quality target and the owner's references, the Frontend Developer writes `docs/ui-guidelines.md` Section 1. If the requirements contain no UI quality target, the Orchestrator raises it with the owner before design starts. If the owner gives none, the default is the rubric thresholds.
 
-- **Layout:** one consistent page frame (header, navigation, main area). One main heading per page. Content width limited for readability. Related items grouped; actions next to what they act on.
-- **Visual hierarchy:** one primary action per form or view. Secondary and destructive actions visually distinct from it. Destructive actions ask for confirmation.
-- **Spacing and type:** a small spacing scale and a small type scale, defined once (for example as CSS custom properties) and reused. No ad-hoc values.
-- **Color:** a small set of named colors, defined once. Status and errors are never shown by color alone. Text contrast at least 4.5:1 (3:1 for large text and for UI component boundaries).
-- **States:** every screen defines loading, empty, error (field, form, or page), success feedback, and, where relevant, not found and session end. A page-level error offers a way forward (retry or back).
-- **Forms:** visible labels, required fields marked, errors next to the field and summarized at the form, input kept after an error, a clear primary button that shows progress while sending.
-- **Responsive:** usable at the project's mobile width without horizontal scrolling of the page. Tables either scroll inside their container or turn into readable stacked rows. Touch targets at least 24×24 CSS pixels; about 44 pixels for main actions.
-- **Accessibility basics:** semantic structure, keyboard operation, visible focus, and focus moved sensibly after actions that remove or replace the focused element.
-- **Text:** one UI language, consistent terms for the same action across screens, short and specific messages, no raw technical errors.
+### 2. Design Direction and Design System
 
-### 2. Project UI Guidelines
+The Frontend Developer completes `docs/ui-guidelines.md` Sections 2–5 (template) before implementation:
 
-For a project with a web frontend, the Frontend Developer writes `docs/ui-guidelines.md`. It records only project-specific choices and references these standards instead of copying them:
+- **References:** examine each reference image or product. Record what makes it professional (hierarchy, density, surfaces, component treatment) and what is not taken over.
+- **Direction:** decide the visual language and the layout model, including the mobile model, with reasons.
+- **Tokens and components:** give each a concrete value and a defined state set. Every component the screens need is specified once.
+- **Professional baseline:** the design must be able to reach a score of 5 on every rubric dimension. A design that can at best reach 3 (for example, unstyled native controls, no layout regions, no type scale) is rejected at review.
 
-- Page frame, the spacing, type, and color tokens, and where they are defined.
-- Component and interaction patterns: buttons and links, forms, tables and lists, notices, confirmations, and the wording of common actions.
-- Screen sizes for the visual check (default: desktop 1280×800 and mobile 390×844).
-- The screen and state catalog (Section 3).
-- Known deviations, each with its reason.
+### 3. Screen Designs and Catalog
 
-### 3. Screen and State Catalog
+The Frontend Developer writes Section 6 (screen designs for desktop and mobile) and Section 7 (the screen and state catalog, per viewport and theme).
 
-List every screen with the states that must be captured. A state is included when it changes what the user sees: loading only if it is visible long enough to matter, empty, field and form errors, page error, success notice, not found, confirmation dialogs, and long or unusual content (long titles, many rows). The catalog drives the capture and is kept up to date with each UI change.
+### 4. Design Review
 
-### 4. Screenshot Capture
+Before implementation, the QA Expert reviews Sections 1–7 against the brief and the rubric:
 
-The Test Automator sets up the capture once per project. Requirements:
+- Can every dimension reach 4 or more?
+- Are all states and viewports designed?
+- Are the contrast pairs of the tokens compliant?
 
-- Use the project's approved browser test tool (Playwright by default). Do not add dependencies for this.
-- Keep it separate from the functional test suites. A separate configuration and command (for example `npm run visual:capture`) must not change functional test results, requirement traceability, or CI.
-- Capture each catalog entry at each screen size, as full-page screenshots, with deterministic data. Prefer the real backend for normal states. Simulate only states that cannot be produced otherwise (for example a server error), and limit the simulation to the affected request.
-- Use readable, stable file names: `<screen>--<state>--<viewport>.png`.
-- Write the screenshots to a git-ignored directory. They are review evidence for one run, not committed baselines.
-- Fail the capture when a screen cannot be reached or a state cannot be produced. Never save a screenshot of the wrong state.
+Findings return to the Frontend Developer. Implementation starts when no blocker or high finding remains. In a feature cycle, this review is part of G4.
 
-### 5. Visual Review
+### 5. Implementation
 
-The Frontend Developer opens every screenshot and checks it against Section 1 and the project UI guidelines:
+- Implement tokens first, then shared components, then screens.
+- Screens use only tokens and shared components. A new pattern is added to the design system first.
+- Before handing off, the Frontend Developer captures screenshots and self-checks them against the rubric. The self-check is not the assessment.
 
-1. Layout and alignment, overflow, cut-off or overlapping content, and horizontal scrolling on mobile.
-2. Hierarchy: the primary action is clear, and destructive actions are distinct.
-3. Spacing and type consistency between screens.
-4. Readability and contrast. When in doubt, compute the ratio from the CSS color values.
-5. States: present, understandable, and offering a way forward.
-6. Consistency of patterns and wording across screens.
-7. Visible focus, checked on at least one screenshot taken with keyboard focus on an interactive element.
+### 6. Screenshot Evidence
 
-Record each finding as:
+The Test Automator sets up and maintains the capture:
 
-`UI-<n> | severity (high/medium/low) | screen, state, viewport | screenshot file | what is wrong | requirement, decision, or guideline it violates | proposed fix`
+- Use the project's approved browser test tool (Playwright by default), separate from the functional suites: its own configuration and command (for example `npm run visual:capture`), no reports read by traceability, not in CI unless approved.
+- Capture every catalog entry at every viewport in scope (default desktop 1280×800 and mobile 390×844) and every theme in scope, as full-page screenshots, with deterministic data that looks realistic (varied titles, lengths, statuses).
+- Set the locale and time zone of the product.
+- Wait for the exact target state before capturing. Fail rather than save a wrong state.
+- Simulate only the one request that a state needs (for example a server error).
+- Use file names `<screen>--<state>--<viewport>[--<theme>].png`, written to a git-ignored directory. Screenshots are evidence for one run, not committed baselines.
 
-- **High:** a task cannot be completed, content is unreadable or hidden, or an approved requirement is violated.
-- **Medium:** a clear usability or consistency problem, or a violated project UI guideline.
-- **Low:** cosmetic.
+### 7. Visual Quality Assessment
 
-A suggestion that no requirement, decision, or guideline covers is labeled `suggestion` and is not fixed without the owner's decision.
+The QA Expert scores the evidence with `references/quality-rubric.md` and writes the report in its Section 6 format.
 
-### 6. Fix and Verify Loop
+- **Verdict:** pass or fail against the thresholds in rubric Section 4.
+- **Findings:** IDs continue the project's UI finding numbering.
 
-1. Fix the high and medium findings that are within the approved scope, and the low ones that are cheap and safe.
-2. Add or update component tests for behavior changes, such as focus handling or states.
-3. Run the frontend checks, then capture again.
-4. Review the new screenshots for the fixed findings and for regressions on the other screens.
-5. Repeat at most twice. Report findings that remain after the second round with their reason.
+### 8. Fix Loop
+
+1. The Frontend Developer fixes all blockers and high findings, and the medium findings that keep a dimension below 4. Then they run the frontend checks and capture again.
+2. The QA Expert re-scores the affected screen groups and checks for regressions on the others.
+3. Repeat until the verdict is pass. If the thresholds are not met after three rounds, the Orchestrator reports the failing cells and the cause to the owner. UI work that has not passed is not complete.
 
 ## Expected Output
 
-- `docs/ui-guidelines.md` with the screen and state catalog (once per project, then updated).
-- The visual check report: screens and states captured with their counts per viewport, findings with IDs and statuses (fixed, open, suggestion), the fixes with changed files, the frontend check results, and what could not be verified visually.
-- Open findings handed to the QA Expert for the project's defect record.
+- `docs/ui-guidelines.md`, complete per the template, written before implementation and kept current.
+- An implementation that uses only the design system's tokens and components.
+- The capture command, with the evidence set of the last run.
+- A passing rubric report, with the open findings (medium, low, suggestion) recorded in the project's defect record.
 
 ## Constraints
 
-- Judge appearance only from screenshots or a running application, never from code alone.
-- Do not claim that a screen was checked if it was not captured.
-- Do not commit screenshots or add pixel-comparison assertions unless the project approves them.
-- Do not change approved requirements, the API contract, or backend behavior to solve a visual problem; report it to the Orchestrator.
-- Do not add UI libraries, fonts, icon sets, or tools without the approval the project requires.
-- Model-based visual review does not replace the owner's manual acceptance (for example a usability acceptance check) or a formal accessibility audit.
+- Judge appearance only from screenshots or a running application.
+- Do not claim a score, a pass, or a checked screen without the screenshot that shows it.
+- Do not lower the rubric thresholds without a recorded owner decision.
+- Do not change approved requirements, the API contract, or backend behavior to solve a design problem. Do not show features the product does not have.
+- A model-based assessment does not replace the owner's manual acceptance or a formal accessibility audit when the project requires them.

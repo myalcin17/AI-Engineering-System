@@ -133,8 +133,8 @@ suite passes in one run.
 
 For a changed web user interface:
 
-- A visual check report exists for the changed screens at the project's screen sizes, based on screenshots of this change (`ui-design-and-visual-qa`).
-- No high or medium visual finding within the scope is open. Open findings are recorded by the QA Expert.
+- The QA Expert's visual quality assessment of the changed screens, based on screenshots of this change, passes the thresholds of `ui-design-and-visual-qa` (`references/quality-rubric.md` Section 4) at every viewport and theme in scope.
+- Open findings below the thresholds are recorded by the QA Expert.
 
 ### 4.6 Documentation Impact
 

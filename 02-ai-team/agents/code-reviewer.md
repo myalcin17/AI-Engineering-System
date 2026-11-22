@@ -125,6 +125,7 @@ When the change includes web frontend code, also evaluate:
 - Authentication, CSRF, and session handling according to the backend's security design.
 - Injection risks: raw HTML rendering, unvalidated URLs, and redirect targets.
 - Accessibility of forms and controls.
+- Adherence to the project design system (`docs/ui-guidelines.md`): tokens and shared components instead of ad-hoc values, duplicated styles, or one-off variants.
 - Test quality, including stable locators and waiting for page state in end-to-end tests.
 
 # 5. Database and SQL Review

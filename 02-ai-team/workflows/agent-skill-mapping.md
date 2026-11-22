@@ -67,7 +67,7 @@ Conditional Skills are activated only when their corresponding technology or tas
 | redis-integration | Spring Boot Backend Developer | Software Architect |
 | kafka-event-driven | Spring Boot Backend Developer | Software Architect |
 | external-api-integration | Spring Boot Backend Developer | Software Architect |
-| ui-design-and-visual-qa | Frontend Developer | Test Automator (screenshot capture), QA Expert (visual acceptance criteria), Code Reviewer |
+| ui-design-and-visual-qa | Frontend Developer | QA Expert (design review, visual quality assessment), Test Automator (screenshot evidence), Code Reviewer (design-system adherence) |
 | react-frontend-development | Frontend Developer | Software Architect, Spring Boot Backend Developer (backend API changes only), QA Expert, Test Automator, Code Reviewer |
 | file-storage-integration | Spring Boot Backend Developer | Database Architect, Software Architect |
 | performance-testing | QA Expert | Test Automator, Software Architect |
@@ -85,6 +85,20 @@ Additional agents contribute only within their existing roles:
 - QA Expert: Frontend test strategy, scenarios, and UI quality criteria.
 - Test Automator: End-to-end tests, test-only changes, and frontend test infrastructure.
 - Code Reviewer: Independent review of frontend code.
+
+### UI/UX Design Competencies
+
+Use `ui-design-and-visual-qa` in every project with a web user interface. The table below defines who applies which design competency and when. The procedure and the quality bar are defined only in the Skill and its references.
+
+| Situation | Competency | Owner | Output |
+|---|---|---|---|
+| Requirements (Phase 0, G1) | UI quality target and references | Orchestrator with the owner | UI quality NFR in `docs/requirements.md` |
+| Architecture (Phase 1, G2), or the first UI change in an existing project without a design system | Design brief, direction, design system, screen designs | Frontend Developer | `docs/ui-guidelines.md` |
+| Before UI implementation (G2 or G4) | Design review against the brief and the rubric | QA Expert | Review findings and readiness |
+| Feature with a user interface | UI section of the design, implementation, self-check | Frontend Developer | Design section, code, component tests, screenshots |
+| Any UI change | Screenshot evidence | Test Automator | Capture setup and catalog coverage |
+| Before G5 and G6 | Visual quality assessment and fix loop | QA Expert scores; Frontend Developer fixes | Passing rubric report |
+| Code review of UI changes | Design-system adherence | Code Reviewer | Findings |
 
 ### Performance Testing
 
@@ -125,7 +139,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 ### Frontend Developer
 
 - Uses react-frontend-development for UI structure, components, routing, forms, state, and API integration.
-- Uses ui-design-and-visual-qa for UI design standards, the project UI guidelines, and the visual check (capture, review, fix, capture again).
+- Uses ui-design-and-visual-qa for the design brief, direction, design system, and screen designs, and for the self-check and the fixes in the visual quality loop.
 - Uses testing-strategy-and-automation for the component tests of its own UI work.
 - Uses debugging-root-cause-analysis when diagnosing frontend defects.
 - Owns the UI section of feature designs and the frontend implementation.
@@ -136,7 +150,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses testing-strategy-and-automation to define test strategy, coverage, risk, and acceptance criteria.
 - Uses debugging-root-cause-analysis to investigate reported defects.
 - Uses observability-monitoring when evaluating operational quality and diagnostic requirements.
-- Uses ui-design-and-visual-qa to define visual acceptance criteria and to assess visual check results and open UI findings.
+- Uses ui-design-and-visual-qa for the design review and the scored visual quality assessment.
 - Uses performance-testing to define performance-test scope, objectives, and acceptance thresholds when performance testing is required.
 - Owns test strategy, test scenario design, and quality assessment, not test implementation.
 
@@ -146,7 +160,7 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses debugging-root-cause-analysis when diagnosing failing tests.
 - Uses Docker and CI/CD Skills when test execution requires containerized or pipeline integration.
 - Uses performance-testing to implement and execute approved performance test scripts.
-- Uses ui-design-and-visual-qa to set up and maintain the screenshot capture.
+- Uses ui-design-and-visual-qa to set up and maintain the screenshot evidence.
 - Owns automated test implementation, execution, and verification of test results.
 - Does not redefine the overall QA strategy without coordination.
 
@@ -177,11 +191,13 @@ The Orchestrator may use the following task-oriented guidance.
 | Redis integration | Backend Developer, Software Architect when architectural evaluation is needed | redis-integration |
 | Kafka integration | Backend Developer, Software Architect when architectural evaluation is needed | kafka-event-driven |
 | External service integration | Backend Developer | external-api-integration |
-| UI design of a feature | Frontend Developer (UI section), Software Architect (rest of the design) | react-frontend-development, feature-design |
+| Project design system (direction, tokens, components, screens) | Frontend Developer; QA Expert for the design review | ui-design-and-visual-qa |
+| UI design of a feature | Frontend Developer (UI section), Software Architect (rest of the design) | ui-design-and-visual-qa, feature-design |
 | React frontend implementation | Frontend Developer; Backend Developer only for required backend API changes | react-frontend-development |
 | Frontend end-to-end tests and test infrastructure | Test Automator | testing-strategy-and-automation |
-| Screenshot capture setup for the visual check | Test Automator | ui-design-and-visual-qa |
-| Visual quality check of a web UI and its fixes | Frontend Developer | ui-design-and-visual-qa, react-frontend-development |
+| Screenshot evidence for the visual quality assessment | Test Automator | ui-design-and-visual-qa |
+| Visual quality assessment | QA Expert | ui-design-and-visual-qa |
+| Fixes from the visual quality assessment | Frontend Developer | ui-design-and-visual-qa, react-frontend-development |
 | File storage implementation | Backend Developer, Database Architect for metadata design | file-storage-integration |
 | Load and performance testing | QA Expert for scope and thresholds, Test Automator for scripts and execution | performance-testing |
 | Monitoring gap found during investigation | Relevant specialist | observability-monitoring, with debugging-root-cause-analysis for the specific failure |

@@ -36,6 +36,7 @@ Rules: ~/.claude/AI-Engineering-System/workflows/project-lifecycle.md (Sections 
 | ID | Category | Requirement | Measure |
 |---|---|---|---|
 | NFR-01 | <security, performance, availability, ...> | <requirement> | <confirmed target or TBD> |
+| NFR-xx | UI quality (web UI only) | <quality target, tone, themes, viewports, references> | <visual quality assessment per `ui-design-and-visual-qa` rubric thresholds, or a recorded owner decision> |
 
 ## 6. Constraints and Assumptions
 

@@ -41,6 +41,7 @@ Avoid creating tasks that are too small to justify delegation or so broad that t
 - Keep tightly coupled implementation work together when separation would create unnecessary coordination.
 - Separate independent research, design, implementation, and testing tasks where practical.
 - Identify shared contracts before assigning dependent implementation work.
+- Treat UI design as its own deliverable. The design system or the UI section (`ui-design-and-visual-qa`) and its design review block the UI implementation. The visual quality assessment is a separate task, owned by an agent other than the implementer.
 - Avoid assigning the same implementation responsibility to multiple agents.
 - Preserve the approved project architecture and existing technical decisions.
 - Do not create additional work that is outside the user's requested scope.
