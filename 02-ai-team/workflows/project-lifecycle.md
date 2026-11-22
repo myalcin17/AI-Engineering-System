@@ -89,6 +89,10 @@ Test Automator owns test code and test results, not Markdown documents. Code Rev
 | `CHANGELOG.md` | The first versioned release is prepared. |
 | `.claude/rules/<topic>.md` | A convention applies only to specific paths and has had to be repeated. Use `paths` frontmatter. |
 
+At every G5 and at the end of each phase, the Orchestrator checks this table and has due
+documents created by their owners in the same cycle. If a due document is postponed, the
+Orchestrator records it with the reason in the Resume point.
+
 ### ADR Format
 
 Use the Nygard format: Title, Status, Context, Decision, Consequences.
@@ -146,6 +150,9 @@ Durable project files, not conversation history, carry state between sessions.
   step, files to read first).
 - A new session reads `CLAUDE.md` (with its imports) and only the inputs of the next step.
   It does not re-read completed phase outputs unless the next step depends on them.
+- A session that will change code or tests first runs the project's health check, as named in
+  the Resume point. A failure is classified (`integration-review.md` Section 4.5) and fixed or
+  reported before new work starts. The result updates the Resume point's Last verified line.
 - Persist only phase and gate status, the Resume point, decisions (in `docs/requirements.md`
   or ADRs), and working preferences (in memory). Do not persist reports, review
   transcripts, or intermediate discussion.

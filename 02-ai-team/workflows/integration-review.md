@@ -118,6 +118,19 @@ Where applicable:
 
 Do not claim a build, test, or execution check succeeded without observing its actual result.
 
+When a check fails, classify the cause before reporting it:
+
+| Cause | Action |
+|---|---|
+| Test defect (the test, not the product, is wrong) | The owning agent fixes it within the task. |
+| Product defect within the task's scope | The owning agent fixes it within the task. |
+| Environment problem (service not running, port, lock) | Resolve it, or report it as unavailable. |
+| Defect outside the scope, or a fix that changes approved requirements, architecture, or security | Escalate to the user with the evidence. |
+
+Establish the cause from evidence such as error output, traces, or logs, not from the test name.
+Rerunning a single test is diagnosis, not verification. A check passes only when the full
+suite passes in one run.
+
 ### 4.6 Documentation Impact
 
 - Has the documentation impact check in `project-lifecycle.md` (Section 6) been performed?

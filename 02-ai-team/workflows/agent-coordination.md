@@ -238,6 +238,8 @@ Delegation cost:
   matter, and reference inputs as described in Section 7.
 - Read only what is needed to define scope and boundaries; the agent reads the
   implementation context itself.
+- State as fact in an assignment only what the Orchestrator has verified. Mark everything
+  else as an assumption for the agent to check.
 - Do not redo delegated work in the main session. Verify it as defined in Section 8 and
   `integration-review.md` Section 9; send focused corrections to the owner (Revision Rounds).
 
@@ -270,6 +272,18 @@ A coordinated task is complete only when:
 - Relevant tests and build commands have actual results.
 - Remaining limitations and unresolved issues are disclosed.
 - The final result is reported to the user.
+
+Follow-up work belongs to the task when it stays within the approved scope and the task makes it
+necessary. Do it as part of the task; do not stop to offer it. Follow-up work includes:
+
+- Fixing defects the task exposes (`integration-review.md` Section 4.5).
+- The documentation impact check and document creation triggers (`project-lifecycle.md`
+  Sections 5 and 6).
+- The Resume point in `CLAUDE.md`.
+- A local commit where commits are delegated (G5).
+
+An explicit instruction from the user for the task overrides this. For example, "do not commit"
+holds for that task. Report each follow-up step that was performed.
 
 The Orchestrator must never claim that an operation, test, build, or integration check succeeded unless it has verified the result.
 

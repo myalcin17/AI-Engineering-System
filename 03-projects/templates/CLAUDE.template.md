@@ -9,6 +9,8 @@ Rules: ~/.claude/AI-Engineering-System/workflows/project-lifecycle.md (Sections 
 
 - Lifecycle phase: <0–5>, as defined in `~/.claude/AI-Engineering-System/workflows/project-lifecycle.md`
 - Resume point: <next step; open items by reference, e.g. docs/requirements.md §7>
+  - Health check: <commands run at the start of a session that changes code or tests, and what they need (e.g. Docker)>
+  - Last verified: <date and actual results of the last health check or full verification>
 
 ## Project Conventions
 
