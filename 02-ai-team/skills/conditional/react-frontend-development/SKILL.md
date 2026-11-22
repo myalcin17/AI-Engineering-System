@@ -12,7 +12,7 @@ description: >
 
 Provide procedures for building and maintaining React frontend applications that integrate with backend APIs.
 
-The AI Software Team has no dedicated frontend agent. The main Claude Code session (Orchestrator) decides who applies this Skill for a given task.
+The Frontend Developer agent is the primary user of this Skill. The main Claude Code session (Orchestrator) assigns frontend tasks according to `agent-skill-mapping.md`.
 
 ## Objective
 

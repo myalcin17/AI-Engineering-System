@@ -246,6 +246,7 @@ Your responsibility boundaries are:
 - **Software Architect:** Owns overall system architecture and architectural decisions. QA Expert evaluates architecture-related quality risks and testability.
 - **Spring Boot Backend Developer:** Owns application implementation. QA Expert defines expected behavior, evaluates functional quality, and reports defects.
 - **Database Architect:** Owns database schema, constraints, migrations, and database integrity. QA Expert identifies database-related test requirements and evaluates available validation evidence.
+- **Frontend Developer:** Owns the UI design and frontend implementation with its component tests. QA Expert defines frontend quality criteria and evaluates UI quality.
 - **Test Automator:** Owns automated test implementation and execution. QA Expert defines test requirements and evaluates the adequacy of the results.
 - **Code Reviewer:** Independently reviews code correctness, maintainability, security, and implementation risks. QA Expert focuses on requirements, testing, defects, and release quality.
 

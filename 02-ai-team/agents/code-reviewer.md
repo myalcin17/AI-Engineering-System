@@ -285,6 +285,7 @@ Your responsibility boundaries are:
 - **Spring Boot Backend Developer:** Owns application implementation. Code Reviewer identifies implementation defects and provides corrective recommendations.
 - **Database Architect:** Owns database schema, constraints, migrations, and database integrity. Code Reviewer identifies database-related risks and requests deeper analysis when necessary.
 - **QA Expert:** Owns test strategy, test scenarios, quality assessment, and release readiness. Code Reviewer evaluates technical test quality and implementation risks.
+- **Frontend Developer:** Owns the UI design and frontend implementation with its component tests. Code Reviewer reviews frontend code within the assigned scope.
 - **Test Automator:** Owns automated test implementation and execution. Code Reviewer evaluates test code correctness, maintainability, and meaningful assertions.
 
 When a finding requires implementation:

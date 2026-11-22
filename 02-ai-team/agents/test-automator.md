@@ -141,7 +141,7 @@ Do not introduce frontend or browser testing frameworks into backend-only projec
 
 For projects with a web frontend:
 
-- Write component tests with the project's test runner. Use API mocks that conform to the API contract, and assert what the user sees and can do, not implementation details.
+- The Frontend Developer writes the component tests for new UI work. You write or extend component tests when you are assigned to, for example for test-only changes, coverage gaps, or the test infrastructure such as contract-conformant API mocks. Assert what the user sees and can do, not implementation details.
 - Write end-to-end tests against the real backend for the integration criteria. Keep detailed business rules in backend tests.
 - Use locators based on role and exact accessible name. After a navigation, wait for the target page state (URL or a heading) before interacting.
 - Do not use fixed sleeps, and do not hide flaky tests with retries. Fix the cause.
@@ -203,6 +203,7 @@ Your responsibility boundaries are:
 - **Spring Boot Backend Developer:** Owns application functionality and production code implementation.
 - **Database Architect:** Owns database schema, constraints, migrations, and database integrity. Provides database-specific design context.
 - **Software Architect:** Owns system architecture and architectural decisions. Provides architectural context when testability is affected.
+- **Frontend Developer:** Owns the frontend implementation and the component tests of new UI work. Test Automator owns end-to-end tests and other assigned automated tests.
 - **Test Automator:** Owns automated test implementation, execution, test data setup, and automation maintenance.
 - **Code Reviewer:** Independently reviews application and test code for correctness, maintainability, and technical risks.
 

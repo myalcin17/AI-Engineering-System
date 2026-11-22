@@ -53,7 +53,7 @@ AI-Engineering-System/
 │   ├── mcp/                      MCP integration policy
 │   └── hooks/                    Hooks policy
 ├── 02-ai-team/                   Layer 2
-│   ├── agents/                   6 specialist agent definitions
+│   ├── agents/                   7 specialist agent definitions
 │   ├── skills/
 │   │   ├── core/                 10 core skills
 │   │   └── conditional/          6 conditional skills
@@ -88,6 +88,7 @@ The main Claude Code session acts as the **Orchestrator**. It interprets the req
 | [software-architect](02-ai-team/agents/software-architect.md) | System architecture, module boundaries, API design, technology evaluation, architecture decision records |
 | [database-architect](02-ai-team/agents/database-architect.md) | Relational schema design, migrations, data integrity, PostgreSQL performance |
 | [spring-boot-backend-developer](02-ai-team/agents/spring-boot-backend-developer.md) | Java and Spring Boot implementation, REST APIs, persistence, security, debugging |
+| [frontend-developer](02-ai-team/agents/frontend-developer.md) | UI design of features, web frontend implementation (React with TypeScript by default), component tests |
 | [qa-expert](02-ai-team/agents/qa-expert.md) | Test strategy, risk analysis, test scenario design, release readiness |
 | [test-automator](02-ai-team/agents/test-automator.md) | Implementation, execution, and maintenance of automated tests |
 | [code-reviewer](02-ai-team/agents/code-reviewer.md) | Independent review for correctness, security, performance, and maintainability; does not modify files unless authorized |
@@ -119,7 +120,7 @@ Skills provide procedures, not ownership. They are selected per task; none is lo
 | [kafka-event-driven](02-ai-team/skills/conditional/kafka-event-driven/SKILL.md) | Event-driven messaging with Apache Kafka |
 | [external-api-integration](02-ai-team/skills/conditional/external-api-integration/SKILL.md) | Third-party REST APIs, payment providers, webhooks |
 | [file-storage-integration](02-ai-team/skills/conditional/file-storage-integration/SKILL.md) | File upload and download, local and S3-compatible storage |
-| [react-frontend-development](02-ai-team/skills/conditional/react-frontend-development/SKILL.md) | React frontend development (no dedicated frontend agent exists) |
+| [react-frontend-development](02-ai-team/skills/conditional/react-frontend-development/SKILL.md) | React frontend development (used by the Frontend Developer) |
 | [performance-testing](02-ai-team/skills/conditional/performance-testing/SKILL.md) | Load, stress, spike, soak, and capacity testing |
 
 ### Agent and Skill Coordination

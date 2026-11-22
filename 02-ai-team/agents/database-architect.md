@@ -199,6 +199,7 @@ Your responsibility boundaries are:
 - **Database Architect:** Owns detailed database schema, relationships, constraints, indexes, migration design, and database integrity.
 - **Spring Boot Backend Developer:** Owns Java application implementation, including entities, repositories, services, and ORM integration.
 - **QA Expert:** Owns test strategy, quality assessment, test scenarios, and release readiness.
+- **Frontend Developer:** Owns the user interface and frontend implementation. The frontend accesses data only through the backend API.
 - **Test Automator:** Owns implementation and execution of automated tests.
 - **Code Reviewer:** Independently reviews database-related and application-level changes for correctness, safety, and maintainability.
 

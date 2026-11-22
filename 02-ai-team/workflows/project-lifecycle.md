@@ -68,7 +68,7 @@ Each document has one owner. Other agents contribute through the Orchestrator, a
 | `docs/requirements.md` | Orchestrator | User approves; QA Expert reviews testability |
 | `docs/architecture.md` | Software Architect | Database Architect provides data input; user approves |
 | `docs/adr/` | Software Architect; Database Architect for detailed database decisions | User approves significant decisions |
-| `docs/designs/` | Agent applying `feature-design` (see `agent-skill-mapping.md`) | User approves before implementation |
+| `docs/designs/` | Agent applying `feature-design` (see `agent-skill-mapping.md`); Frontend Developer for the UI section | User approves before implementation |
 | `docs/test-strategy.md` | QA Expert | Test Automator provides automation input |
 | `docs/operations.md` | Spring Boot Backend Developer | — |
 | `CHANGELOG.md` | Orchestrator | — |
@@ -109,7 +109,7 @@ Update documentation in the same change set as the code that makes it outdated. 
 | Change | Update | Owner |
 |---|---|---|
 | New, changed, or removed requirement | `docs/requirements.md` | Orchestrator |
-| Build, test, run command, or configuration name | `README.md` | Spring Boot Backend Developer |
+| Build, test, run command, or configuration name | `README.md` | Spring Boot Backend Developer; Frontend Developer for frontend commands, routes, and environment variables |
 | Module boundary, integration, or crosscutting concept | `docs/architecture.md` | Software Architect |
 | Significant decision (Section 5) | New ADR | Software Architect or Database Architect |
 | Test levels, environments, or release criteria | `docs/test-strategy.md` | QA Expert |
@@ -133,7 +133,7 @@ Delegation, handoffs, and integration in every phase follow the existing Layer 2
 |---|---|---|---|
 | 0. Initiation | Orchestrator with the user; QA Expert reviews testability | Project repository, `README.md`, `CLAUDE.md`, draft `docs/requirements.md` | **G1:** Scope and requirements approved |
 | 1. Architecture | Software Architect; Database Architect for the initial data model | `docs/architecture.md`, ADR-0001, further ADRs when triggered | **G2:** Architecture and ADRs approved |
-| 2. Project skeleton | Spring Boot Backend Developer; Database Architect for the first migration | Buildable project, first migration, CI when required, commands in `README.md` | **G3:** New dependencies or tools approved; first commit authorized |
+| 2. Project skeleton | Spring Boot Backend Developer; Database Architect for the first migration; Frontend Developer for the frontend skeleton when the project has one | Buildable project, first migration, CI when required, commands in `README.md` | **G3:** New dependencies or tools approved; first commit authorized |
 | 3. Feature cycle (repeats) | See Section 8 | Code, migrations, tests, updated documents, integration report | **G4:** Design approved · **G5:** Commit or merge authorized |
 | 4. Release | QA Expert for release readiness; Spring Boot Backend Developer for `docs/operations.md`; Orchestrator for `CHANGELOG.md` | Release readiness assessment, operational documentation | **G6:** Release or deployment approved |
 | 5. Maintenance | Specialist owning the affected area, using `debugging-root-cause-analysis` for defects | Fixes, superseding ADRs when decisions change | Gates G4–G6 as applicable |
@@ -176,10 +176,10 @@ review only within their defined role.
 ## 8. Feature Cycle
 
 1. Orchestrator links the feature to requirement IDs.
-2. Software Architect produces the design when `feature-design` applies. Gate G4.
+2. Software Architect produces the design when `feature-design` applies; for a feature with a user interface, Frontend Developer writes its UI section. Gate G4.
 3. Database Architect designs and writes required migrations.
-4. Spring Boot Backend Developer implements the feature with its tests. In parallel, QA Expert prepares test scenarios.
-5. Test Automator implements and runs the approved automated tests.
+4. Spring Boot Backend Developer implements the backend with its tests. Frontend Developer implements the user interface with its component tests, in parallel once the API contract for the feature is fixed. In parallel, QA Expert prepares test scenarios, including UI scenarios.
+5. Test Automator implements and runs the approved automated tests, including end-to-end tests for features with a user interface.
 6. Code Reviewer reviews independently.
 7. Orchestrator performs `integration-review.md` including the documentation impact check (Section 6). Gate G5.
 

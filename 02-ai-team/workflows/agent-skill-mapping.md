@@ -38,6 +38,7 @@ The following matrix defines the recommended relationship between agents and cor
 | Software Architect | feature-design | observability-monitoring, postgresql-engineering |
 | Database Architect | postgresql-engineering, jpa-hibernate | debugging-root-cause-analysis |
 | Spring Boot Backend Developer | spring-boot-api-development, jpa-hibernate, debugging-root-cause-analysis | spring-security-jwt, postgresql-engineering, docker-containerization, ci-cd-pipeline, observability-monitoring |
+| Frontend Developer | react-frontend-development (conditional, when the project has an approved React frontend), debugging-root-cause-analysis | testing-strategy-and-automation (component tests) |
 | QA Expert | testing-strategy-and-automation | debugging-root-cause-analysis, observability-monitoring |
 | Test Automator | testing-strategy-and-automation, debugging-root-cause-analysis | docker-containerization, ci-cd-pipeline |
 | Code Reviewer | debugging-root-cause-analysis | spring-boot-api-development, spring-security-jwt, jpa-hibernate, postgresql-engineering, testing-strategy-and-automation |
@@ -66,7 +67,7 @@ Conditional Skills are activated only when their corresponding technology or tas
 | redis-integration | Spring Boot Backend Developer | Software Architect |
 | kafka-event-driven | Spring Boot Backend Developer | Software Architect |
 | external-api-integration | Spring Boot Backend Developer | Software Architect |
-| react-frontend-development | None (no frontend agent exists; see below) | Software Architect, Spring Boot Backend Developer (backend API changes only), QA Expert, Test Automator |
+| react-frontend-development | Frontend Developer | Software Architect, Spring Boot Backend Developer (backend API changes only), QA Expert, Test Automator, Code Reviewer |
 | file-storage-integration | Spring Boot Backend Developer | Database Architect, Software Architect |
 | performance-testing | QA Expert | Test Automator, Software Architect |
 
@@ -74,19 +75,15 @@ The primary agent owns the main technical work within its role. Additional agent
 
 ### React Frontend Development
 
-The AI Software Team has no dedicated frontend agent, and `react-frontend-development` is not assigned to the Spring Boot Backend Developer as a primary responsibility.
-
-When a task requires React frontend work, the Orchestrator either:
-
-- Applies `react-frontend-development` directly in the main session, or
-- Recommends that the user assign an appropriate frontend specialist.
+The Frontend Developer owns React frontend work: the UI section of feature designs, the implementation, and the component tests of new UI work. The Orchestrator does not implement frontend features. Small frontend changes follow the main-session criteria in `agent-coordination.md` Section 10, like any other change.
 
 Additional agents contribute only within their existing roles:
 
-- Software Architect: Frontend/backend boundaries and API contracts.
+- Software Architect: Frontend/backend boundaries, API contracts, and the non-UI parts of a feature design.
 - Spring Boot Backend Developer: Backend API changes required by the frontend, not frontend implementation.
-- QA Expert: Frontend test strategy and scenarios.
-- Test Automator: Automated frontend tests.
+- QA Expert: Frontend test strategy, scenarios, and UI quality criteria.
+- Test Automator: End-to-end tests, test-only changes, and frontend test infrastructure.
+- Code Reviewer: Independent review of frontend code.
 
 ### Performance Testing
 
@@ -123,6 +120,14 @@ A shared Skill does not transfer ownership of an agent's responsibilities.
 - Uses postgresql-engineering for database integration and transaction-related implementation.
 - Uses infrastructure Skills only when the assigned task includes those concerns.
 - Does not independently redefine approved architecture or database contracts.
+
+### Frontend Developer
+
+- Uses react-frontend-development for UI structure, components, routing, forms, state, and API integration.
+- Uses testing-strategy-and-automation for the component tests of its own UI work.
+- Uses debugging-root-cause-analysis when diagnosing frontend defects.
+- Owns the UI section of feature designs and the frontend implementation.
+- Does not change the API contract or backend code; reports the needed changes to the Orchestrator.
 
 ### QA Expert
 
@@ -168,7 +173,9 @@ The Orchestrator may use the following task-oriented guidance.
 | Redis integration | Backend Developer, Software Architect when architectural evaluation is needed | redis-integration |
 | Kafka integration | Backend Developer, Software Architect when architectural evaluation is needed | kafka-event-driven |
 | External service integration | Backend Developer | external-api-integration |
-| React frontend implementation | No frontend agent: Orchestrator directly, or a recommended frontend specialist; Backend Developer only for required backend API changes | react-frontend-development |
+| UI design of a feature | Frontend Developer (UI section), Software Architect (rest of the design) | react-frontend-development, feature-design |
+| React frontend implementation | Frontend Developer; Backend Developer only for required backend API changes | react-frontend-development |
+| Frontend end-to-end tests and test infrastructure | Test Automator | testing-strategy-and-automation |
 | File storage implementation | Backend Developer, Database Architect for metadata design | file-storage-integration |
 | Load and performance testing | QA Expert for scope and thresholds, Test Automator for scripts and execution | performance-testing |
 | Monitoring gap found during investigation | Relevant specialist | observability-monitoring, with debugging-root-cause-analysis for the specific failure |

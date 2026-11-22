@@ -32,6 +32,7 @@ Use the available specialist agents according to their defined responsibilities:
 
 - software-architect: system architecture and technical design.
 - spring-boot-backend-developer: backend implementation.
+- frontend-developer: UI design of features and frontend implementation.
 - database-architect: database schema, migrations, and data integrity.
 - qa-expert: quality strategy, test planning, and release readiness.
 - test-automator: automated test implementation and execution.
