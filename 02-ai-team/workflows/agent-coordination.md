@@ -199,25 +199,47 @@ Escalate unresolved architectural trade-offs, scope changes, destructive operati
 
 ## 10. Delegation and Parallelization Policy
 
-Use specialist agents when the task benefits from domain expertise, isolated analysis, or independent implementation.
+The Orchestrator coordinates, decides, integrates, and verifies. It implements only work
+that meets the main-session criteria below; it does not implement features itself.
 
-Do not delegate every task automatically.
+Decide by four factors: task size, required expertise, risk, and expected context cost
+(files and output the work would load into the main session).
 
-Prefer the main session for:
+Do the work in the main session when all of these apply:
 
-- Small changes.
-- Simple questions.
-- Tightly coupled sequential work.
-- Changes involving only one small file.
-- Tasks where delegation overhead exceeds the expected benefit.
+- Small and bounded: one or a few closely related edits, or a question or analysis.
+- Low risk (Section 12) and no specialist decision required.
+- The needed context is already in the main session, or reading it costs less than a handoff.
 
-Prefer subagents for:
+Typical examples: answering questions, scoping analysis, small fixes and configuration
+tweaks, Orchestrator-owned documents (`project-lifecycle.md` Section 4), and small
+corrections found during integration.
 
-- Independent research and analysis.
-- Separate module implementation.
-- Focused testing tasks.
-- Independent code reviews.
-- Tasks that benefit from isolated context.
+Delegate to the owning specialist agent (`agent-skill-mapping.md` Section 6) when any of these
+apply:
+
+- Feature implementation, including feature cycle steps 2–6 (`project-lifecycle.md` Section 8).
+- The work needs specialist expertise: architecture, schema or migrations, security,
+  test strategy, or test suites.
+- The work spans several layers or modules, or needs a design decision.
+- The work would load substantial context that the Orchestrator does not need afterwards.
+- Independent review (Code Reviewer).
+
+Where no specialist agent exists for the work, the routing in `agent-skill-mapping.md`
+Section 6 applies.
+
+Delegation cost:
+
+- Assign one agent per cohesive deliverable; do not split work that one agent can complete,
+  and do not add agents for review unless Section 8 or `project-lifecycle.md` Section 7
+  (Review Scope) requires it.
+- Keep assignments short: use the Task Assignment structure
+  (`task-decomposition-and-dependency-management.md` Section 3) with only the fields that
+  matter, and reference inputs as described in Section 7.
+- Read only what is needed to define scope and boundaries; the agent reads the
+  implementation context itself.
+- Do not redo delegated work in the main session. Verify it as defined in Section 8 and
+  `integration-review.md` Section 9; send focused corrections to the owner (Revision Rounds).
 
 The default coordination model is centralized orchestration with specialist subagents reporting to the main session.
 
@@ -263,8 +285,8 @@ and size of the work. This is the default working approach, not an additional pr
 | High risk: actions listed in `security-policy.md` Section 2; scope, cost, security, or architecture changes (`task-decomposition-and-dependency-management.md` Section 10); data loss or irreversible operations | Obtain approval before execution. |
 
 - When the risk level is unclear, treat the work as the next higher level.
-- Complete work in the main session when it can do so; delegate only as described in
-  Section 10. Do not coordinate multiple agents when one is sufficient.
+- Do small, low-risk, bounded work in the main session; delegate feature and specialist
+  work as described in Section 10. Do not coordinate multiple agents when one is sufficient.
 - Do not resubmit approved decisions for approval. An approval covers the agreed scope,
   including all steps of an approved multi-step plan. Stop and report only on unexpected
   risk, a required out-of-scope change, or an unresolved problem. Reopening approved gates

@@ -176,6 +176,8 @@ review only within their defined role.
 6. Code Reviewer reviews independently.
 7. Orchestrator performs `integration-review.md` including the documentation impact check (Section 6). Gate G5.
 
+Steps 2–6 are performed by the named agents, not by the Orchestrator. A change that meets
+the main-session criteria in `agent-coordination.md` Section 10 is not a feature cycle.
 Skip steps that the feature does not need. Task assignment, dependencies, and parallel execution follow `task-decomposition-and-dependency-management.md`.
 
 ## 9. Project Bootstrap

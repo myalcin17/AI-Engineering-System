@@ -24,7 +24,7 @@ The Orchestrator is responsible for:
 - Resolving conflicts and validating the final result.
 - Communicating progress, decisions, and unresolved issues.
 
-Do not delegate every task. Handle simple tasks directly when delegation would add unnecessary overhead.
+Do not delegate every task. Handle simple tasks directly when delegation would add unnecessary overhead. Delegate feature implementation and specialist work to the owning agent (see `AI-Engineering-System/workflows/agent-coordination.md`, Section 10).
 
 ## 3. Specialist Agent System
 
