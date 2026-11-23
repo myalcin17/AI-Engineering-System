@@ -308,3 +308,23 @@ and size of the work. This is the default working approach, not an additional pr
 - Choose verification depth by risk (`integration-review.md` Section 9). Failed, skipped,
   or unverified checks are always reported.
 - Provide a detailed analysis, plan, or report when the user explicitly asks for one.
+
+### Token and Usage Budget
+
+Usage is limited. These rules add to Section 10 (main session versus delegation; no agents
+for small work) and `project-lifecycle.md` Section 7 (checkpoints), which are not repeated here.
+
+- Verify only the area a change affects. Do not request tests or reviews after every change;
+  run them where Section 8 and `integration-review.md` Section 9 require.
+- Do not rerun a passed test or check unless the behavior it covers has changed.
+- Read large files and logs only in the needed parts (search, line ranges, counts); do not load
+  whole logs or generated output into the main session.
+- Do not generate large synthetic data. Measure with a small sample first.
+- When one operation (a request, tool output, pasted input, or agent run) is expected to exceed
+  about 50k tokens, state the estimate and obtain user approval first.
+- Plan expensive real high-context tests as a separate task with an estimated cost and a stop
+  condition, approved in advance; do not run them inside another task.
+- Before a large task, consider the Orchestrator's accumulated context and recommend a
+  checkpoint at a safe boundary (`project-lifecycle.md` Section 7).
+- Keep reports and verification requests proportionate (Section 5, Reporting Levels); do not
+  ask the user to check what the Orchestrator can check itself.

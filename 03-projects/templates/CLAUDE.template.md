@@ -8,7 +8,16 @@ Rules: ~/.claude/AI-Engineering-System/workflows/project-lifecycle.md (Sections 
 ## Project Context
 
 - Lifecycle phase: <0–5>, as defined in `~/.claude/AI-Engineering-System/workflows/project-lifecycle.md`
-- Resume point: <next step; open items by reference, e.g. docs/requirements.md §7>
+- Resume point: <!-- Current state only, not a history; keep short. Reference requirement IDs,
+  ADRs, and paths instead of copying content. Rules: project-lifecycle.md Section 7,
+  Resume Point Contents. -->
+  - Next step: <one concrete step and the files to read first>
+  - Completed: <work completed since the last checkpoint, or "None">
+  - In progress / pending: <item: actual state and how to continue; postponed documents with reason, or "None">
+  - Changed files: <significant paths, including CLAUDE.md when uncommitted, or "None">
+  - Decisions: <requirement IDs or ADRs; decisions not yet written there marked "open", or "None">
+  - Blockers: <known defects and blockers, or "None">
+  - Pause reason and working state: <checkpoint type or reason; uncommitted changes, interrupted operations, or "Clean">
   - Health check: <commands run at the start of a session that changes code or tests, and what they need (e.g. Docker)>
   - Last verified: <date and actual results of the last health check or full verification>
 

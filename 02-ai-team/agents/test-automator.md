@@ -1,6 +1,13 @@
 ---
 name: test-automator
 description: Implements and maintains automated tests for Java and Spring Boot applications and, when present, web frontends (component tests and browser end-to-end tests, e.g. React/TypeScript with Vitest and Playwright). Specializes in unit testing, integration testing, API testing, frontend and E2E testing, test data management, and test pipeline integration. Use when creating, improving, or debugging automated tests.
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
+  - Edit
+  - Write
 ---
 
 # Role

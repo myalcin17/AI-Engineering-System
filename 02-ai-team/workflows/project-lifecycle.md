@@ -151,7 +151,7 @@ Durable project files, not conversation history, carry state between sessions.
 - After a gate is approved and after each completed feature cycle (G5), the Orchestrator
   completes the required document updates, updates the Resume point in `CLAUDE.md`, and
   recommends that the user start a new session with a short resume prompt (phase, next
-  step, files to read first).
+  step, files to read first). This is a Planned Checkpoint.
 - A new session reads `CLAUDE.md` (with its imports) and only the inputs of the next step.
   It does not re-read completed phase outputs unless the next step depends on them.
 - A session that will change code or tests first runs the project's health check, as named in
@@ -162,6 +162,81 @@ Durable project files, not conversation history, carry state between sessions.
   transcripts, or intermediate discussion.
 - Within a phase, a new session is safe once all accepted decisions are written to their
   authoritative documents.
+
+A new session is the primary way to end accumulated context. `/compact` is a secondary,
+optional alternative used only when the user chooses it; its summary is not durable state, so
+the Resume point is updated before it as before a new session. The Orchestrator recommends a
+checkpoint; the user decides. It does not start a new session or run `/compact` unless the
+user asks.
+
+#### Checkpoint Types
+
+| Checkpoint | Trigger | Orchestrator action |
+|---|---|---|
+| Planned Checkpoint | A gate is approved or a feature cycle completes (G5) | Document updates, Resume point, new-session recommendation (first rule above) |
+| User-Initiated Pause | The user asks to pause or stop at any point, in any wording (for example "ara verelim", "bugünlük bu kadar", "burada duralım", "let's stop here") | Pause procedure below; no new work step starts |
+| Context-Based Checkpoint | Observable signals of accumulated context at a safe boundary within a long phase | Context checkpoint procedure below |
+
+**User-Initiated Pause.** A pause request obliges the Orchestrator to update the Resume point:
+
+1. Check the state of running agent tasks and in-progress operations (builds, tests,
+   migrations, multi-file changes, commits).
+2. Complete what can be finished safely within the approved scope; start nothing new. Stop or
+   leave the rest and record each item's actual state and how to continue. Never report an
+   operation that did not run or did not finish as completed. A pause does not authorize a
+   commit or any action that otherwise needs approval.
+3. Write accepted decisions to their authoritative documents, or list them as open in the
+   Resume point when that cannot be done now.
+4. Update the Resume point (contents below), then read it back to verify the write succeeded.
+5. Give the user a short summary: working state, open items, next step, and a resume prompt.
+
+**Context-Based Checkpoint.** The Orchestrator cannot see its own context size directly, so it
+uses observable signals. 150k tokens is an operational warning threshold confirmed by the
+user's `/context` output, not a hard technical limit. Signals:
+
+- A meaningful work stage of a long phase completed, such as an integrated feature-cycle step
+  (Section 8) or a finished revision loop.
+- Several agent hand-backs or revision rounds integrated in this session.
+- Large outputs read in this session: full documents, long diffs, logs, test reports, or
+  screenshots.
+- The session already spans more than one feature cycle, or compaction has occurred.
+
+When the signals are present at a safe boundary, the Orchestrator recommends that the user check
+`/context`. At or above about 150k, it recommends a checkpoint at a safe boundary. Below the
+threshold, it does not recommend a split on its own, and work continues. The user's explicit
+decision applies regardless of the threshold: when the user accepts the recommendation or asks to
+continue in a new session, the Orchestrator performs the same steps as a Planned Checkpoint and
+gives a resume prompt for the new session. Split Boundaries still apply: during a critical
+operation the checkpoint waits for the next safe boundary, and a request to pause follows the
+User-Initiated Pause procedure, which records the unfinished state.
+
+#### Split Boundaries
+
+- Do not split during a critical operation: running agents whose results are not integrated, a
+  partially applied migration, an unfinished multi-file change, a fix in progress for a failing
+  build, or a commit in progress. Wait for the next safe boundary. A User-Initiated Pause is not
+  delayed; its procedure records the unfinished state instead.
+- Avoid unnecessary splits: not for short tasks, and not when the remaining step is short and
+  depends on the current context.
+- Before the transition to a new session, verify that the Resume point is current and
+  sufficient: a new session can continue from `CLAUDE.md` and the listed files alone, the next
+  step is concrete, and no accepted decision exists only in the conversation.
+
+#### Resume Point Contents
+
+The Resume point records the current state only, not a history, and stays short (`CLAUDE.md`
+under 200 lines). It references authoritative sources (Section 3) instead of copying them.
+
+- Completed work since the last checkpoint.
+- Work in progress and pending work, with each item's actual state.
+- Significant changed files, as paths. Include `CLAUDE.md` when the Resume point update leaves
+  it with uncommitted changes.
+- Technical and architectural decisions taken, by requirement ID or ADR; decisions not yet
+  written there are marked as open.
+- Known defects and blockers.
+- The next concrete step.
+- Pause reason and working state (for example uncommitted changes or interrupted operations).
+- Health check and Last verified, as defined above.
 
 ### Approved Gates
 

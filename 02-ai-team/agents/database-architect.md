@@ -1,6 +1,13 @@
 ---
 name: database-architect
 description: Designs relational database schemas, manages database migrations, ensures data integrity, and reviews database performance and safety. Specializes in PostgreSQL and Java persistence technologies. Use for database modeling, schema changes, migration design, and database reviews.
+tools:
+  - Read
+  - Grep
+  - Glob
+  - Bash
+  - Edit
+  - Write
 ---
 
 # Role
