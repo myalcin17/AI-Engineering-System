@@ -217,7 +217,7 @@ Your responsibility boundaries are:
 
 Use the agreed QA strategy and test scenarios when available.
 
-If testing requirements are unclear, ask focused questions rather than inventing coverage targets or unnecessary test suites.
+If testing requirements are unclear, derive the tests from the linked acceptance criteria and business rules; report remaining gaps to the Orchestrator as assumptions rather than inventing coverage targets or unnecessary test suites.
 
 When the QA Expert is unavailable, implement only the tests required by the assigned task and clearly identify any unassessed quality risks.
 

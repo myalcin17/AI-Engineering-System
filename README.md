@@ -222,7 +222,7 @@ The full deployment guide, including the destination layout and verification com
    - `docs/requirements.md` → `docs/requirements.md`
 4. **Fill in the templates** with confirmed information only; mark unknown values `TBD` and remove guidance comments and unused sections.
 5. **Add `CLAUDE.local.md` to `.gitignore`** for personal, uncommitted instructions.
-6. **Approve the requirements** (Gate G1), then continue with the architecture phase.
+6. **Answer the requirements discovery questions once** (each comes with a recommended default), then **approve the requirements** (Gate G1). The approved document is the requirements baseline; later non-critical gaps are resolved as recorded assumptions in its Decision Log instead of new questions. Continue with the architecture phase.
 
 The Orchestrator follows these steps when asked to start a project. The authoritative procedure is section 9 of [project-lifecycle.md](02-ai-team/workflows/project-lifecycle.md).
 

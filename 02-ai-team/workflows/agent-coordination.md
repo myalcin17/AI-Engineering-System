@@ -93,6 +93,8 @@ Agents must report their results in a structured and concise format.
 
 **Decisions:** Important technical decisions and their rationale.
 
+**Assumptions:** Assumptions made for non-critical gaps, with the requirement IDs they affect (Section 12, Clarification and Assumptions).
+
 **Contracts:** API, data model, interface, or other relevant contracts.
 
 **Validation:** Commands executed and actual results.
@@ -308,6 +310,25 @@ and size of the work. This is the default working approach, not an additional pr
 - Choose verification depth by risk (`integration-review.md` Section 9). Failed, skipped,
   or unverified checks are always reported.
 - Provide a detailed analysis, plan, or report when the user explicitly asks for one.
+
+### Clarification and Assumptions
+
+Requirements are gathered once, at the start (`project-lifecycle.md` Section 9, Requirements
+Discovery). Afterwards, agents and the Orchestrator do not ask the user what the project
+documents already answer.
+
+1. Before asking, check the approved `docs/requirements.md` (including its Decision Log),
+   `docs/architecture.md`, ADRs, and the feature design.
+2. Ask the user only when the gap affects security or authorization, scope (adding, removing,
+   or changing an approved requirement), a significant architecture decision
+   (`project-lifecycle.md` Section 5, ADR triggers), data loss or retention, or cost. Collect
+   such questions and ask them together, each with a recommended answer.
+3. Otherwise, choose the conventional option that best fits the approved requirements, state
+   it in the handoff under Assumptions, and continue. Agents escalate a gap to the
+   Orchestrator, not to the user.
+4. The Orchestrator records each assumption and minor decision in the Decision Log of
+   `docs/requirements.md` as part of integration. The user can review or override them at
+   the next gate; an override is recorded as a change, not as a new question.
 
 ### Token and Usage Budget
 

@@ -53,9 +53,10 @@ Each kind of information has exactly one authoritative location. Other documents
 | Test coverage and results | Test code and test reports | No copied test results |
 | Dependencies and versions | Build file (`pom.xml` or `build.gradle`) | Only the stack summary in `README.md` |
 | Commands and configuration names | `README.md` | Not repeated in `CLAUDE.md` (imported instead) |
-| Requirements | `docs/requirements.md` (IDs `FR-xx`, `NFR-xx`) | Designs and tests reference IDs, not text |
+| Requirements and business rules | `docs/requirements.md` (IDs `FR-xx`, `NFR-xx`, `BR-xx`) | Designs and tests reference IDs, not text |
+| Assumptions, minor decisions, and changes to approved requirements | Decision Log in `docs/requirements.md` (IDs `D-xx`) | Not repeated in handoffs or `CLAUDE.md`; referenced by ID |
 | Architecture overview | `docs/architecture.md` | Rationale belongs in ADRs |
-| Significant decisions | `docs/adr/` | Not re-explained elsewhere |
+| Significant decisions | `docs/adr/` | Not re-explained elsewhere; the Decision Log references the ADR |
 | Feature designs | `docs/designs/` | Not copied into requirements |
 
 ## 4. Document Ownership
@@ -111,7 +112,7 @@ Update documentation in the same change set as the code that makes it outdated. 
 
 | Change | Update | Owner |
 |---|---|---|
-| New, changed, or removed requirement | `docs/requirements.md` | Orchestrator |
+| New, changed, or removed requirement; assumption or minor decision reported in a handoff | `docs/requirements.md`, including the Decision Log | Orchestrator |
 | Build, test, run command, or configuration name | `README.md` | Spring Boot Backend Developer; Frontend Developer for frontend commands, routes, and environment variables |
 | Module boundary, integration, or crosscutting concept | `docs/architecture.md` | Software Architect |
 | Significant decision (Section 5) | New ADR | Software Architect or Database Architect |
@@ -135,8 +136,8 @@ Delegation, handoffs, and integration in every phase follow the existing Layer 2
 
 | Phase | Agents | Outputs | Gate |
 |---|---|---|---|
-| 0. Initiation | Orchestrator with the user; QA Expert reviews testability | Project repository, `README.md`, `CLAUDE.md`, draft `docs/requirements.md`, including the UI quality target and references for a web UI (`ui-design-and-visual-qa`) | **G1:** Scope and requirements approved |
-| 1. Architecture | Software Architect; Database Architect for the initial data model; Frontend Developer for the design system, reviewed by QA Expert | `docs/architecture.md`, ADR-0001, further ADRs when triggered, `docs/ui-guidelines.md` for a web UI | **G2:** Architecture and ADRs approved |
+| 0. Initiation | Orchestrator with the user; QA Expert reviews testability | Project repository, `README.md`, `CLAUDE.md`, `docs/requirements.md` covering every Requirements Discovery topic (Section 9), including the UI quality target and references for a web UI (`ui-design-and-visual-qa`) | **G1:** Scope and requirements approved; this is the requirements baseline |
+| 1. Architecture | Software Architect; Database Architect for the initial data model; Frontend Developer for the design system, reviewed by QA Expert | `docs/architecture.md`, ADR-0001, further ADRs when triggered, the API contract approach for a project with a frontend and a backend (generated or contract-first, Section 3), `docs/ui-guidelines.md` for a web UI, including information architecture and key user flows | **G2:** Architecture and ADRs approved |
 | 2. Project skeleton | Spring Boot Backend Developer; Database Architect for the first migration; Frontend Developer for the frontend skeleton when the project has one | Buildable project, first migration, CI when required, commands in `README.md` | **G3:** New dependencies or tools approved; first commit authorized |
 | 3. Feature cycle (repeats) | See Section 8 | Code, migrations, tests, updated documents, integration report | **G4:** Design approved · **G5:** Commit or merge authorized |
 | 4. Release | QA Expert for release readiness, including a full visual quality assessment of the catalog; Spring Boot Backend Developer for `docs/operations.md`; Orchestrator for `CHANGELOG.md` | Release readiness assessment, operational documentation | **G6:** Release or deployment approved |
@@ -231,8 +232,8 @@ under 200 lines). It references authoritative sources (Section 3) instead of cop
 - Work in progress and pending work, with each item's actual state.
 - Significant changed files, as paths. Include `CLAUDE.md` when the Resume point update leaves
   it with uncommitted changes.
-- Technical and architectural decisions taken, by requirement ID or ADR; decisions not yet
-  written there are marked as open.
+- Technical and architectural decisions taken, by requirement ID, Decision Log ID, or ADR;
+  decisions not yet written there are marked as open.
 - Known defects and blockers.
 - The next concrete step.
 - Pause reason and working state (for example uncommitted changes or interrupted operations).
@@ -245,6 +246,18 @@ change contradicts an approved requirement, ADR, or contract, or a defect is fou
 approved output cannot satisfy. When reopened, only the affected requirement IDs, ADRs, or
 sections are reviewed, and the change is recorded according to Section 6.
 
+### Requirements Baseline
+
+The `docs/requirements.md` approved at G1 is the requirements baseline. Agents and the
+Orchestrator work from it and its Decision Log; a question it answers is not asked again
+(`agent-coordination.md` Section 12, Clarification and Assumptions). After G1:
+
+- A change to an approved requirement is recorded as a Decision Log entry of type Change with
+  the affected IDs, and the requirement is updated in place. A change that affects scope,
+  security, or a significant architecture decision needs the user's approval first; other
+  changes are recorded and reported at the next gate.
+- New requirements receive new IDs; removed ones are marked `Dropped`, never deleted or reused.
+
 ### Review Scope
 
 The Agents column defines the complete review set for a phase. An additional review is added
@@ -254,13 +267,13 @@ review only within their defined role.
 
 ## 8. Feature Cycle
 
-1. Orchestrator links the feature to requirement IDs.
-2. Software Architect produces the design when `feature-design` applies; for a feature with a user interface, Frontend Developer writes its UI section, and QA Expert reviews it against the design system and the rubric. Gate G4.
+1. Orchestrator links the feature to requirement IDs and confirms that their acceptance criteria are testable.
+2. Software Architect produces the design when `feature-design` applies; for a feature with a user interface, Frontend Developer writes its UI section, and QA Expert reviews it against the design system and the rubric. For a feature with a frontend and a backend, the design fixes the API contract (operations, request and response shapes, errors, authorization) as the shared integration point. Contract changes during implementation go through the Orchestrator to both sides. Gate G4.
 3. Database Architect designs and writes required migrations.
 4. Spring Boot Backend Developer implements the backend with its tests. Frontend Developer implements the user interface with its component tests, in parallel once the API contract for the feature is fixed. In parallel, QA Expert prepares test scenarios, including UI scenarios. For a changed user interface, the visual quality loop of `ui-design-and-visual-qa` follows: Test Automator provides the screenshot evidence, QA Expert scores it, and Frontend Developer fixes the findings until the verdict is pass.
-5. Test Automator implements and runs the approved automated tests, including end-to-end tests for features with a user interface.
+5. Test Automator implements and runs the approved automated tests, including integration tests and end-to-end tests against the running backend for features with a user interface.
 6. Code Reviewer reviews independently.
-7. Orchestrator performs `integration-review.md` including the documentation impact check (Section 6). Gate G5.
+7. Orchestrator performs `integration-review.md`, including requirement coverage and the documentation impact check (Section 6), and records reported assumptions in the Decision Log. Gate G5.
 
 Steps 2–6 are performed by the named agents, not by the Orchestrator. A change that meets
 the main-session criteria in `agent-coordination.md` Section 10 is not a feature cycle.
@@ -280,9 +293,30 @@ Templates are deployed to `~/.claude/AI-Engineering-System/templates/`.
 5. Add `CLAUDE.local.md` to `.gitignore`.
 6. Set the lifecycle phase in `CLAUDE.md` to Phase 0 and request Gate G1.
 
-Requirements discovery: ask related questions as one topic group with sub-questions, never
-re-ask decided items, and write each group's decisions to `docs/requirements.md` in one
-update after the group is answered.
+### Requirements Discovery
+
+Before G1, the Orchestrator clarifies requirements once, so that development does not stop for
+questions later. Cover each topic, or record it as not applicable:
+
+1. Goal, target users, and roles with their permissions.
+2. Scope: in scope, out of scope, and the first release.
+3. Functional requirements, each with acceptance criteria.
+4. Business rules: calculations, validations, limits, and state transitions.
+5. Data: main entities, ownership, retention, import and export, privacy.
+6. Non-functional requirements: security and authentication, performance, availability,
+   accessibility, language and localization, platforms and viewports, and for a web UI the
+   UI quality target with references.
+7. Integrations and constraints: external systems, stack, hosting, budget, deadline.
+
+Rules:
+
+- Derive what the user's description and the repository already state; do not ask it.
+- Ask the remaining questions as topic groups with sub-questions, each with a recommended
+  default the user can accept as is. Never re-ask decided items.
+- An unanswered non-critical item takes its recommended default, recorded in the Decision
+  Log as an assumption. Open Questions keep only items that block G1.
+- Write each group's decisions to `docs/requirements.md` in one update after the group is
+  answered. G1 approval makes the document the requirements baseline (Section 7).
 
 For an existing project, inspect the code first, derive the documents from it, and merge into existing files instead of replacing them.
 

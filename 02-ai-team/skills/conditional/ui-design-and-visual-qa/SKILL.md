@@ -72,7 +72,7 @@ The Frontend Developer completes `docs/ui-guidelines.md` Sections 2–5 (templat
 
 ### 3. Screen Designs and Catalog
 
-The Frontend Developer writes Section 6 (screen designs for desktop and mobile) and Section 7 (the screen and state catalog, per viewport and theme).
+The Frontend Developer writes Section 6 (information architecture, key user flows, and screen designs for desktop and mobile) and Section 7 (the screen and state catalog, per viewport and theme).
 
 ### 4. Design Review
 
