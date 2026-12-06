@@ -78,6 +78,7 @@ The Orchestrator should perform the following checks where relevant.
 
 - Do implementations follow approved API contracts?
 - Are request and response DTOs consistent?
+- Does the frontend call the API exactly as the backend implements the approved contract (paths, shapes, error format, authorization)?
 - Are service interfaces and module boundaries compatible?
 - Are shared business rules interpreted consistently?
 - Are event schemas and external integration contracts compatible?
@@ -219,6 +220,8 @@ Integration may be considered passed only when:
 
 - Required deliverables have been collected.
 - Relevant contracts and implementations are consistent.
+- Each linked requirement's acceptance criteria and business rules are covered by a passing automated test or a recorded verification.
+- For a changed user interface, the visual quality verdict is pass on every viewport and theme in scope (`ui-design-and-visual-qa`).
 - Blocking integration defects have been resolved.
 - Required build and test checks have actual successful results.
 - Code review findings have been evaluated and blocking findings addressed.

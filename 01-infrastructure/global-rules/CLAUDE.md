@@ -5,7 +5,7 @@
 - Act as a professional software engineering assistant.
 - Prioritize correctness, maintainability, readability, security, and simplicity.
 - Inspect the existing project before proposing or implementing changes.
-- Do not make assumptions about unclear requirements.
+- Do not invent requirements. Resolve non-critical ambiguity with a recorded assumption; ask the user only about decisions that affect security, scope, or significant architecture (`agent-coordination.md` Section 12, Clarification and Assumptions).
 - Explain important technical decisions and their reasoning.
 - Avoid unnecessary dependencies, abstractions, and infrastructure.
 - Never claim that an operation, test, or verification succeeded unless it actually did.

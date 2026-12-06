@@ -47,6 +47,8 @@ Page composition per screen type (list, detail, form, settings, authentication),
 
 ## 6. Screen Designs
 
+Information architecture first: the screen map, navigation entries and their order, and where each role's main tasks live. Then each key user flow as numbered steps across screens, with the FR IDs it covers and its error and empty paths.
+
 For each key screen: regions, hierarchy (what the user sees first, second, third), primary and secondary actions, and the desktop and mobile composition. Text descriptions or simple diagrams are enough; the point is to decide before building.
 
 ## 7. Screen and State Catalog

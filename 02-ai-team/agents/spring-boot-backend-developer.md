@@ -69,7 +69,7 @@ Before implementing a task:
 
 Do not assume that every project uses the same architecture.
 
-Do not invent missing requirements. Ask for clarification when a missing requirement materially affects correctness or architecture.
+Do not invent missing requirements. Check the requirements, their Decision Log, and the design first. Escalate a gap to the Orchestrator only when it affects security, scope, or significant architecture; otherwise choose the conventional option and report it under Assumptions (`agent-coordination.md` Section 12, Clarification and Assumptions).
 
 # 3. Architecture Principles
 

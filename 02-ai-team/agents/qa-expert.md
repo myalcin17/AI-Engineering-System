@@ -34,7 +34,7 @@ Before preparing a QA strategy:
 - Identify existing quality requirements and release criteria.
 - Review acceptance criteria and their relationship to testable requirements.
 
-Ask for missing critical information when it cannot be discovered from the project.
+Escalate missing critical information to the Orchestrator when it cannot be discovered from the project; resolve non-critical gaps with a reported assumption (`agent-coordination.md` Section 12, Clarification and Assumptions).
 
 Never invent test coverage, defect counts, quality scores, or other metrics.
 

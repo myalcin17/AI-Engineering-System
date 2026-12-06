@@ -15,11 +15,20 @@ Rules: ~/.claude/AI-Engineering-System/workflows/project-lifecycle.md (Sections 
   - Completed: <work completed since the last checkpoint, or "None">
   - In progress / pending: <item: actual state and how to continue; postponed documents with reason, or "None">
   - Changed files: <significant paths, including CLAUDE.md when uncommitted, or "None">
-  - Decisions: <requirement IDs or ADRs; decisions not yet written there marked "open", or "None">
+  - Decisions: <requirement IDs, Decision Log IDs (D-xx), or ADRs; decisions not yet written there marked "open", or "None">
   - Blockers: <known defects and blockers, or "None">
   - Pause reason and working state: <checkpoint type or reason; uncommitted changes, interrupted operations, or "Clean">
   - Health check: <commands run at the start of a session that changes code or tests, and what they need (e.g. Docker)>
   - Last verified: <date and actual results of the last health check or full verification>
+
+## Development Team
+
+- Development mode: <Individual / Team>
+- Human developers: <1 or team size; names or identifiers>
+- Responsibilities: <owner and area for each developer, or "Not applicable">
+- Collaboration mode: <Individual / Sequential handoff / Simultaneous with isolated tasks>
+- Shared repository and integration branch: <Git remote and agreed branch, or TBD>
+- Handoff rule: <For sequential teams, only one human developer edits at a time; use the handoff procedure in `agent-coordination.md` Section 13.>
 
 ## Project Conventions
 

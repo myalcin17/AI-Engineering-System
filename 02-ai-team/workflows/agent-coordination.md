@@ -93,6 +93,8 @@ Agents must report their results in a structured and concise format.
 
 **Decisions:** Important technical decisions and their rationale.
 
+**Assumptions:** Assumptions made for non-critical gaps, with the requirement IDs they affect (Section 12, Clarification and Assumptions).
+
 **Contracts:** API, data model, interface, or other relevant contracts.
 
 **Validation:** Commands executed and actual results.
@@ -287,6 +289,49 @@ holds for that task. Report each follow-up step that was performed.
 
 The Orchestrator must never claim that an operation, test, build, or integration check succeeded unless it has verified the result.
 
+## 13. Human Developer Collaboration and Handoff
+
+This section coordinates human developers working from separate computers and separate Claude Code accounts. Claude accounts do not share conversation history; the shared project Git repository and its committed project documents are the source of truth.
+
+### Team Setup
+
+- At project bootstrap, `project-lifecycle.md` asks whether the project has one human developer or a team.
+- For a team, record the number of developers, names or identifiers, responsibilities, collaboration mode, and shared integration branch in the project `CLAUDE.md`.
+- Do not assume that multiple human developers work in parallel. Use sequential handoff unless the user explicitly chooses simultaneous work.
+
+### Sequential Handoff (default for non-simultaneous teams)
+
+Only one human developer actively modifies the shared project at a time.
+
+**Before handing over:**
+1. Stop starting new work and reach a safe checkpoint. Inspect active agents and operations; do not leave an unrecorded operation running.
+2. Run the relevant tests and checks; report failures or checks that could not be run.
+3. Review `git status` and the diff. Do not leave unexplained or uncommitted changes. If work is incomplete, either finish it or explicitly record the exact state and obtain agreement on how the incomplete work will be transferred.
+4. Update the project `CLAUDE.md` Resume Point with completed work, pending work, changed files, decisions, blockers, next step, and verification results.
+5. Create a commit and push to the agreed shared project repository/branch only when the project collaboration agreement authorizes it. Never include secrets or local environment files.
+6. Tell the next developer the commit/branch to pull and the next concrete task.
+
+**When taking over:**
+1. Confirm that the previous developer has handed over and is no longer editing the project.
+2. Run `git status`; preserve any local changes. Fetch/pull the agreed shared branch and confirm the expected handoff commit is present.
+3. Read the project `CLAUDE.md` Resume Point and only the files it references for the next step.
+4. Run the recorded health check before changing code or tests. Report unexpected differences or failures before proceeding.
+5. Continue from the recorded next step. Do not repeat completed work or reopen approved decisions without a documented reason.
+
+### Simultaneous Work (only when explicitly selected)
+
+- The Orchestrator creates explicit human task ownership and file/module boundaries before work begins.
+- Each developer uses a separate branch or worktree according to the project's Git policy; shared contracts and migrations have a single owner.
+- Integration is performed through the agreed pull-request or merge process. No developer overwrites another developer's work or rewrites shared history without approval.
+- If a task cannot be isolated safely, schedule it sequentially instead.
+
+### Important Boundaries
+
+- The AI Engineering System repository contains reusable team instructions; it is not the shared application repository. Every software project has its own Git repository.
+- Each developer installs the same approved AI Engineering System version locally. Each Claude Code account remains independent.
+- Never assume a push, commit, merge, or pull has happened. Verify the actual Git result and report it.
+- A Resume Point is project state, not a substitute for Git. Code changes must be committed and shared through Git before another computer can receive them.
+
 ## 12. Execution Autonomy and Approval Proportionality
 
 Scale planning, questions, approvals, delegation, verification, and reporting to the risk
@@ -308,6 +353,25 @@ and size of the work. This is the default working approach, not an additional pr
 - Choose verification depth by risk (`integration-review.md` Section 9). Failed, skipped,
   or unverified checks are always reported.
 - Provide a detailed analysis, plan, or report when the user explicitly asks for one.
+
+### Clarification and Assumptions
+
+Requirements are gathered once, at the start (`project-lifecycle.md` Section 9, Requirements
+Discovery). Afterwards, agents and the Orchestrator do not ask the user what the project
+documents already answer.
+
+1. Before asking, check the approved `docs/requirements.md` (including its Decision Log),
+   `docs/architecture.md`, ADRs, and the feature design.
+2. Ask the user only when the gap affects security or authorization, scope (adding, removing,
+   or changing an approved requirement), a significant architecture decision
+   (`project-lifecycle.md` Section 5, ADR triggers), data loss or retention, or cost. Collect
+   such questions and ask them together, each with a recommended answer.
+3. Otherwise, choose the conventional option that best fits the approved requirements, state
+   it in the handoff under Assumptions, and continue. Agents escalate a gap to the
+   Orchestrator, not to the user.
+4. The Orchestrator records each assumption and minor decision in the Decision Log of
+   `docs/requirements.md` as part of integration. The user can review or override them at
+   the next gate; an override is recorded as a change, not as a new question.
 
 ### Token and Usage Budget
 
