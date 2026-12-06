@@ -59,6 +59,42 @@ The update script backs up the current `.claude` directory first, copies current
 
 Backups are stored outside the repository in `%USERPROFILE%\AI-Engineering-System-Backups\` with a timestamped folder.
 
+## Turkish quick-start guide
+
+For the step-by-step explanation in Turkish, including the three core rules, installation on a second computer, project startup, and sequential developer handoff, see [İki Bilgisayarda Kurulum ve Kullanım](IKI-BILGISAYAR-KURULUM-VE-KULLANIM.md).
+
+## Quick guide: using the system on two computers
+
+The three rules to remember:
+
+1. `AI-Engineering-System` is the source folder where the reusable system is maintained.
+2. `%USERPROFILE%\.claude` is the installed copy Claude Code reads on that computer.
+3. `update.ps1` copies approved source changes into the installed copy.
+
+To install on another Windows computer, copy or clone the complete `AI-Engineering-System` repository to that computer, open its root folder in VS Code, and run the preview and install commands above. Each computer has its own `.claude` directory and its own Claude Code login. Install the same approved repository version on both computers.
+
+**Keep the two Git repositories separate:**
+
+- The `AI-Engineering-System` GitHub repository stores the reusable agents, skills, workflows, templates, and deployment scripts.
+- Each application or software project has its own GitHub repository. The two developers share that project repository; they do not put application code inside the AI-Engineering-System repository.
+
+**Sequential two-person workflow:**
+
+1. At project startup, open the project's own repository in VS Code and start Claude Code there. A short prompt is enough, for example:
+
+   ```text
+   Use the installed AI Engineering System to start this project. Inspect the existing requirements and follow the project bootstrap workflow. Before planning development, ask whether this is an individual or team project.
+   ```
+
+   The Orchestrator asks whether one person or a team will develop the project. For a team, provide the team size and responsibilities; the answer is recorded in the project's `CLAUDE.md`.
+2. The default team mode is sequential: only one person edits the project at a time.
+3. Before pausing, the active developer asks Claude to run the pause/checkpoint workflow, update the project's `CLAUDE.md` Resume Point, run relevant checks, and inspect `git status` and the diff.
+4. After the handoff is ready, the active developer commits and pushes the agreed changes to the project's shared repository/branch. Do not include secrets or local environment files.
+5. The next developer pulls that branch, reads the Resume Point, runs the recorded health check, and continues from the next step.
+6. Repeat the same handoff in the opposite direction.
+
+The Resume Point records what to do next; Git transfers the actual code and documents. Both are required. The full rules are in `AI-Engineering-System/workflows/agent-coordination.md` Section 13 and `project-lifecycle.md` Section 9.
+
 ## Safety boundaries
 
 - No MCP server is installed or enabled.
@@ -77,6 +113,6 @@ Get-ChildItem "$HOME\.claude\skills" -Directory | ForEach-Object { Test-Path (Jo
 Get-ChildItem "$HOME\.claude\AI-Engineering-System" -Recurse
 ```
 
-Expected current counts: 6 Agent Markdown files, 16 `SKILL.md` files, 5 workflow files, and 3 template files. If the source repository changes later, verify against the current source rather than relying on these historical counts.
+Expected current counts: 7 Agent Markdown files, 17 `SKILL.md` files, 5 workflow files, and 3 template files. If the source repository changes later, verify against the current source rather than relying on these historical counts.
 
 After Claude Code is installed, start it from a project and use `/agents` to inspect the available subagents. Use `/status` to inspect loaded settings. Claude Code may require a new session to discover some configuration changes.

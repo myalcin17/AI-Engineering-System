@@ -21,6 +21,15 @@ Rules: ~/.claude/AI-Engineering-System/workflows/project-lifecycle.md (Sections 
   - Health check: <commands run at the start of a session that changes code or tests, and what they need (e.g. Docker)>
   - Last verified: <date and actual results of the last health check or full verification>
 
+## Development Team
+
+- Development mode: <Individual / Team>
+- Human developers: <1 or team size; names or identifiers>
+- Responsibilities: <owner and area for each developer, or "Not applicable">
+- Collaboration mode: <Individual / Sequential handoff / Simultaneous with isolated tasks>
+- Shared repository and integration branch: <Git remote and agreed branch, or TBD>
+- Handoff rule: <For sequential teams, only one human developer edits at a time; use the handoff procedure in `agent-coordination.md` Section 13.>
+
 ## Project Conventions
 
 <!-- Only conventions that differ from or add to the Agent and Skill defaults,

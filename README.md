@@ -187,6 +187,10 @@ The project `CLAUDE.md` imports `README.md`, so commands are written once and re
 
 **Single source of truth.** Each kind of information has one authoritative location. API contracts come from OpenAPI, the database schema from migration files, and test results from test code and reports; none of these is duplicated in Markdown. Other documents reference requirements and decisions by ID or path instead of copying them. See [project-lifecycle.md](02-ai-team/workflows/project-lifecycle.md) for document ownership and update rules.
 
+## Working Across Multiple Computers
+
+Install the same approved version of this system on each developer's computer. Each person uses their own Claude Code account. The AI-Engineering-System repository is only the reusable AI-team configuration; each application has a separate Git repository shared by its developers. For teams, project bootstrap asks for the developer count and records responsibilities and the collaboration mode in the project `CLAUDE.md`. Sequential handoff is the default unless parallel work is explicitly selected. See [the two-computer quick guide](05-deployment/README.md#quick-guide-using-the-system-on-two-computers) and [Agent Coordination Section 13](02-ai-team/workflows/agent-coordination.md).
+
 ## Installation and Deployment
 
 **Prerequisites:** Windows, Windows PowerShell, Git, and Claude Code. The scripts copy files only and do not require the `claude` executable.

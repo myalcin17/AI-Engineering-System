@@ -291,7 +291,13 @@ Templates are deployed to `~/.claude/AI-Engineering-System/templates/`.
 3. Fill in the placeholders from information confirmed by the user or found in the repository. Do not invent requirements, versions, or commands. Mark unknown values `TBD`.
 4. Remove template guidance comments and sections that do not apply.
 5. Add `CLAUDE.local.md` to `.gitignore`.
-6. Set the lifecycle phase in `CLAUDE.md` to Phase 0 and request Gate G1.
+6. Set the lifecycle phase in `CLAUDE.md` to Phase 0.
+7. Before planning the delivery workflow, ask the user: **"Bu projeyi kaç kişi geliştirecek: tek kişi mi, takım mı?"**
+   - **One developer:** record `Development mode: Individual` in the project `CLAUDE.md` and use the standard lifecycle. Do not create team handoff procedures.
+   - **Team:** ask how many human developers will participate and record their names or identifiers, responsibilities, and the agreed collaboration mode in the project `CLAUDE.md`.
+   - For a team that works at different times (the default when no parallel work is requested), use **sequential handoff**: only one human developer actively changes the project at a time. Before handing over, the current developer completes a checkpoint, verifies the working tree, commits and pushes the agreed changes to the shared project repository, and updates the Resume Point. The next developer pulls the latest shared branch before starting.
+   - If the user explicitly wants simultaneous work, do not assume sequential rules are sufficient. Define task/file ownership, branch and integration rules before implementation, and avoid concurrent edits to the same files.
+8. Request Gate G1 after the team setup and requirements baseline are recorded. Team setup does not change the requirements approval gate.
 
 ### Requirements Discovery
 
@@ -319,6 +325,8 @@ Rules:
   answered. G1 approval makes the document the requirements baseline (Section 7).
 
 For an existing project, inspect the code first, derive the documents from it, and merge into existing files instead of replacing them.
+
+The user should not need to explain the AI Engineering System in a long prompt. When the user asks to start a project using the system, the Orchestrator follows this bootstrap section, reads the deployed templates and workflows, and asks only the project setup questions not already answered by the repository or user. The developer-count question above is asked once and the answer is persisted in the project `CLAUDE.md`.
 
 ## 10. Maintenance of This Workflow
 

@@ -289,6 +289,49 @@ holds for that task. Report each follow-up step that was performed.
 
 The Orchestrator must never claim that an operation, test, build, or integration check succeeded unless it has verified the result.
 
+## 13. Human Developer Collaboration and Handoff
+
+This section coordinates human developers working from separate computers and separate Claude Code accounts. Claude accounts do not share conversation history; the shared project Git repository and its committed project documents are the source of truth.
+
+### Team Setup
+
+- At project bootstrap, `project-lifecycle.md` asks whether the project has one human developer or a team.
+- For a team, record the number of developers, names or identifiers, responsibilities, collaboration mode, and shared integration branch in the project `CLAUDE.md`.
+- Do not assume that multiple human developers work in parallel. Use sequential handoff unless the user explicitly chooses simultaneous work.
+
+### Sequential Handoff (default for non-simultaneous teams)
+
+Only one human developer actively modifies the shared project at a time.
+
+**Before handing over:**
+1. Stop starting new work and reach a safe checkpoint. Inspect active agents and operations; do not leave an unrecorded operation running.
+2. Run the relevant tests and checks; report failures or checks that could not be run.
+3. Review `git status` and the diff. Do not leave unexplained or uncommitted changes. If work is incomplete, either finish it or explicitly record the exact state and obtain agreement on how the incomplete work will be transferred.
+4. Update the project `CLAUDE.md` Resume Point with completed work, pending work, changed files, decisions, blockers, next step, and verification results.
+5. Create a commit and push to the agreed shared project repository/branch only when the project collaboration agreement authorizes it. Never include secrets or local environment files.
+6. Tell the next developer the commit/branch to pull and the next concrete task.
+
+**When taking over:**
+1. Confirm that the previous developer has handed over and is no longer editing the project.
+2. Run `git status`; preserve any local changes. Fetch/pull the agreed shared branch and confirm the expected handoff commit is present.
+3. Read the project `CLAUDE.md` Resume Point and only the files it references for the next step.
+4. Run the recorded health check before changing code or tests. Report unexpected differences or failures before proceeding.
+5. Continue from the recorded next step. Do not repeat completed work or reopen approved decisions without a documented reason.
+
+### Simultaneous Work (only when explicitly selected)
+
+- The Orchestrator creates explicit human task ownership and file/module boundaries before work begins.
+- Each developer uses a separate branch or worktree according to the project's Git policy; shared contracts and migrations have a single owner.
+- Integration is performed through the agreed pull-request or merge process. No developer overwrites another developer's work or rewrites shared history without approval.
+- If a task cannot be isolated safely, schedule it sequentially instead.
+
+### Important Boundaries
+
+- The AI Engineering System repository contains reusable team instructions; it is not the shared application repository. Every software project has its own Git repository.
+- Each developer installs the same approved AI Engineering System version locally. Each Claude Code account remains independent.
+- Never assume a push, commit, merge, or pull has happened. Verify the actual Git result and report it.
+- A Resume Point is project state, not a substitute for Git. Code changes must be committed and shared through Git before another computer can receive them.
+
 ## 12. Execution Autonomy and Approval Proportionality
 
 Scale planning, questions, approvals, delegation, verification, and reporting to the risk
